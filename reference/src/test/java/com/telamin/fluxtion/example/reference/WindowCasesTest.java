@@ -37,6 +37,10 @@ class WindowCasesTest {
         assertEquals(List.of("volume:{A_DEMO_A=10}", "volume:{B_DEMO_A=20}", "volume:{A_DEMO_B=30}", "volume:{A_DEMO_A=40}"), ExampleOutput.capture(
                 () -> TumblingGroupBySample.main(new String[]{"compound"})));
     }
+    @Test void aScheduledTickPublishesTheFiveSecondGroupedWindow() {
+        assertEquals(List.of("volume:{DEMO_A=30, DEMO_B=7}"), ExampleOutput.capture(
+                () -> TumblingGroupBySample.main(new String[]{"five-second"})));
+    }
     @Test void manualCartPublishesOnlyAfterCheckout() {
         assertEquals(List.of("--- CLEAR CART ---", "--- CHECKOUT CART ---", "CURRENT CART: [Apples, Camera]"), ExampleOutput.capture(
                 () -> TumblingTriggerSample.main(new String[]{"cart"})));

@@ -56,6 +56,6 @@ class DocsMarkersTest {
             }
         }
         assertEquals(79, runnable, "update the catalogue when entry points change");
-        assertEquals(88, names.size(), "all expected documentation ranges remain present");
+        assertEquals(89, names.size(), "all expected documentation ranges remain present");
     }
 }

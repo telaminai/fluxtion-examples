@@ -20,7 +20,7 @@ mvn clean package
 mvn package
 ```
 
-Interpreted checks are opt-in: **`-Pcheck-interpreted` makes approximately 96 model
+Interpreted checks are opt-in: **`-Pcheck-interpreted` makes approximately 97 model
 construction calls per full test run**, before any server-side caching or retries.
 Do not enable it just to browse the examples. It needs compiler sign-in and allowance:
 

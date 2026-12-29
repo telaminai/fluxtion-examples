@@ -115,3 +115,13 @@ Utilities used by several examples:
 Use the [root build/sign-in instructions](../README.md). Scalar sliding windows accept `average`; grouped sliding/tumbling windows accept `compound`. Named merged cases have separate checks.
 
 `ForkJoinSupport` retains the annotation as a teaching example: runtime 1.2.0 reports FLX-1048 and executes it sequentially. It does not demonstrate parallel speed-up.
+
+## A scheduled five-second group window
+
+After compiler sign-in, from the repository root:
+
+```sh
+mvn -pl reference compile exec:java -Dexec.mainClass=com.telamin.fluxtion.example.reference.groupby.TumblingGroupBySample -Dexec.args=five-second
+```
+
+This interpreted case requests one model construction. It sends three trades at event time zero, then schedules one tick after five wall-clock seconds. The tick explicitly advances the supplied clock to 5,000 ms and opens an input cycle, printing `volume:{DEMO_A=30, DEMO_B=7}`. Advancing a clock alone does not trigger processing. Scheduling jitter does not change the declared event time. Inputs finish before the scheduler uses the processor; the main waits for that task and closes the scheduler before teardown. There is no automatic clock thread inside this graph. Existing `symbol` and `compound` cases are unchanged.
