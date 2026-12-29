@@ -11,6 +11,7 @@ import com.telamin.fluxtion.runtime.flowfunction.helpers.Aggregates;
 import java.util.concurrent.atomic.AtomicLong;
 
 /** Fixed inputs and a synthetic clock keep the window boundaries reproducible. */
+// docs:start example-sliding-window-sample
 public class SlidingWindowSample {
     public record CarTracker(String id, double speed) {}
     public static void main(String[] args) {
@@ -48,3 +49,4 @@ public class SlidingWindowSample {
         processor.tearDown();
     }
 }
+// docs:end example-sliding-window-sample

@@ -14,6 +14,7 @@ import com.telamin.fluxtion.runtime.flowfunction.helpers.Tuples;
 import java.util.List;
 import java.util.stream.Collectors;
 
+// docs:start example-group-by-join-sample
 public class GroupByJoinSample {
 
     public record Pupil(int year, String school, String name) {}
@@ -51,3 +52,4 @@ public class GroupByJoinSample {
         return pupils.stream().map(Pupil::name).collect(Collectors.joining(",", "pupils[", "]"));
     }
 }
+// docs:end example-group-by-join-sample

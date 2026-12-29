@@ -8,6 +8,7 @@ import java.io.StringReader;
 import java.io.StringWriter;
 import java.io.Writer;
 
+// docs:start example-genera-event-log-main
 public class GeneraEventLogMain {
 
     public static void main(String[] args) throws NoSuchFieldException, IllegalAccessException, InterruptedException {
@@ -45,3 +46,4 @@ public class GeneraEventLogMain {
                 .runReplay();
     }
 }
+// docs:end example-genera-event-log-main

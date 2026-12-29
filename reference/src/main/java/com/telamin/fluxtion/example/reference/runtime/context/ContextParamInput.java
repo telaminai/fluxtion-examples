@@ -11,6 +11,7 @@ import com.telamin.fluxtion.runtime.annotations.Start;
 import com.telamin.fluxtion.runtime.annotations.builder.Inject;
 import com.telamin.fluxtion.runtime.context.DataFlowContext;
 
+// docs:start example-context-param-input
 public class ContextParamInput {
 
     public static class ContextParamReader {
@@ -46,3 +47,4 @@ public class ContextParamInput {
         processor.tearDown();
     }
 }
+// docs:end example-context-param-input

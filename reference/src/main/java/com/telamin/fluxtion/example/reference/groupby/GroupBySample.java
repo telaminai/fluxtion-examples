@@ -10,6 +10,7 @@ import com.telamin.fluxtion.runtime.DataFlow;
 import com.telamin.fluxtion.runtime.flowfunction.groupby.GroupBy;
 import com.telamin.fluxtion.runtime.flowfunction.helpers.Aggregates;
 
+// docs:start example-group-by-sample
 public class GroupBySample {
     public record ResetList() { }
 
@@ -34,3 +35,4 @@ public class GroupBySample {
         processor.onEvent(2);
     }
 }
+// docs:end example-group-by-sample

@@ -11,6 +11,7 @@ import com.telamin.fluxtion.runtime.flowfunction.groupby.GroupBy;
 
 import java.util.Set;
 
+// docs:start example-group-by-map-values-sample
 public class GroupByMapValuesSample {
     public record ResetList() {}
 
@@ -43,3 +44,4 @@ public class GroupByMapValuesSample {
         return "range [" + min + "," + max + "]";
     }
 }
+// docs:end example-group-by-map-values-sample

@@ -13,6 +13,7 @@ import com.telamin.fluxtion.runtime.flowfunction.helpers.Aggregates;
 
 import java.util.TreeMap;
 
+// docs:start example-tutorial-part1
 public class TutorialPart1 {
     record Trade(String symbol, int qty) {
     }
@@ -43,3 +44,4 @@ public class TutorialPart1 {
         flow.tearDown();
     }
 }
+// docs:end example-tutorial-part1

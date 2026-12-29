@@ -12,6 +12,7 @@ import com.telamin.fluxtion.runtime.flowfunction.helpers.Collectors;
 import lombok.Getter;
 import lombok.ToString;
 
+// docs:start example-subscribe-to-node-sample
 public class SubscribeToNodeSample {
 
     public static void main(String[] args) {
@@ -61,3 +62,4 @@ public class SubscribeToNodeSample {
         }
     }
 }
+// docs:end example-subscribe-to-node-sample

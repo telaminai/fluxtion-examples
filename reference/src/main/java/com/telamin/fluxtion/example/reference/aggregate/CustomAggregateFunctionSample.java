@@ -11,6 +11,7 @@ import com.telamin.fluxtion.runtime.DataFlow;
 
 import java.time.LocalDate;
 
+// docs:start example-custom-aggregate-function-sample
 public class CustomAggregateFunctionSample {
 
     public static void main(String[] args) {
@@ -31,3 +32,4 @@ public class CustomAggregateFunctionSample {
         processor.onEvent(LocalDate.of(2021, 3, 30));
     }
 }
+// docs:end example-custom-aggregate-function-sample

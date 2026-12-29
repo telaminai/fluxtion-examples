@@ -14,6 +14,7 @@ import com.telamin.fluxtion.runtime.flowfunction.helpers.Aggregates;
 
 import java.util.Map;
 
+// docs:start example-group-by-fields-sample
 public class GroupByFieldsSample {
 
     public record Pupil(int year, String sex, String name) {}
@@ -41,3 +42,4 @@ public class GroupByFieldsSample {
         return stringBuilder.toString();
     }
 }
+// docs:end example-group-by-fields-sample

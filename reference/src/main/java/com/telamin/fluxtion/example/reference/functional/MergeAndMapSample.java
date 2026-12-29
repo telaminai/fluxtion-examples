@@ -13,6 +13,7 @@ import lombok.Data;
 
 import java.util.Date;
 
+// docs:start example-merge-and-map-sample
 public class MergeAndMapSample {
     public static void main(String[] args) {
         DataFlow processor = MergeAndMapFlowBuilder.of(MyData::new)
@@ -37,3 +38,4 @@ public class MergeAndMapSample {
         private int id;
     }
 }
+// docs:end example-merge-and-map-sample

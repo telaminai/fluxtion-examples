@@ -11,6 +11,7 @@ import com.telamin.fluxtion.runtime.annotations.OnEventHandler;
 import com.telamin.fluxtion.runtime.annotations.OnParentUpdate;
 import com.telamin.fluxtion.runtime.annotations.OnTrigger;
 
+// docs:start example-identify-trigger-parent-by-id
 public class IdentifyTriggerParentById {
     public static class MyNode {
         private final String name;
@@ -67,3 +68,4 @@ public class IdentifyTriggerParentById {
         processor.onEvent("B");
     }
 }
+// docs:end example-identify-trigger-parent-by-id

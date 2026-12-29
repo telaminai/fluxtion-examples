@@ -11,6 +11,7 @@ import com.telamin.fluxtion.runtime.flowfunction.helpers.Collectors;
 import com.telamin.fluxtion.runtime.flowfunction.helpers.Aggregates;
 
 /** Manual reset/publication, not a time-based tumbling window. */
+// docs:start example-tumbling-trigger-sample
 public class TumblingTriggerSample {
 
     public record ClearCart() {}
@@ -74,3 +75,4 @@ public class TumblingTriggerSample {
             sumDataFlow.tearDown();
     }
 }
+// docs:end example-tumbling-trigger-sample

@@ -10,6 +10,7 @@ import com.telamin.fluxtion.builder.DataFlowBuilder;
 import com.telamin.fluxtion.runtime.DataFlow;
 import com.telamin.fluxtion.runtime.flowfunction.helpers.Collectors;
 
+// docs:start example-aggregate-sample
 public class AggregateSample {
 
     public record ResetList() { }
@@ -39,3 +40,4 @@ public class AggregateSample {
         processor.onEvent("YY");
     }
 }
+// docs:end example-aggregate-sample

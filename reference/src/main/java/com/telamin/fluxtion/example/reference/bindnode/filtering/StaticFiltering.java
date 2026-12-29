@@ -9,6 +9,7 @@ import com.telamin.fluxtion.builder.DataFlowBuilder;
 import com.telamin.fluxtion.runtime.annotations.OnEventHandler;
 import com.telamin.fluxtion.runtime.event.Signal;
 
+// docs:start example-static-filtering
 public class StaticFiltering {
 
     public static class MyNode {
@@ -43,3 +44,4 @@ public class StaticFiltering {
         processor.onEvent(new Signal<>("HEARTBEAT_SIGNAL", "heartbeat message"));
     }
 }
+// docs:end example-static-filtering

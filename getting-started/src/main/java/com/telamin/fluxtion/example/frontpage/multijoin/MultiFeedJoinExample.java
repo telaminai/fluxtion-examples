@@ -16,6 +16,7 @@ import java.util.concurrent.atomic.AtomicLong;
 
 
 /** Joins profiles, contacts and current/windowed readings; emits alarm transitions only. */
+// docs:start example-multi-feed-join-example
 public class MultiFeedJoinExample {
 
     public static void main(String[] args) {
@@ -71,3 +72,4 @@ public class MultiFeedJoinExample {
         tempMonitor.tearDown();
     }
 }
+// docs:end example-multi-feed-join-example

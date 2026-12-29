@@ -10,6 +10,7 @@ import com.telamin.fluxtion.runtime.annotations.OnEventHandler;
 import com.telamin.fluxtion.runtime.annotations.OnParentUpdate;
 import com.telamin.fluxtion.runtime.annotations.OnTrigger;
 
+// docs:start example-buffer-and-trigger-example
 public class BufferAndTriggerExample {
     public static class MyNode {
         @OnEventHandler
@@ -77,3 +78,4 @@ public class BufferAndTriggerExample {
         processor.triggerCalculation();
     }
 }
+// docs:end example-buffer-and-trigger-example

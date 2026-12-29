@@ -7,6 +7,7 @@ package com.telamin.fluxtion.example.reference.functional;
 
 import com.telamin.fluxtion.builder.DataFlowBuilder;
 
+// docs:start example-re-entrant-event-sample
 public class ReEntrantEventSample {
     
     public static void main(String[] args) {
@@ -22,3 +23,4 @@ public class ReEntrantEventSample {
         processor.publishSignal("myIntSignal", 256);
     }
 }
+// docs:end example-re-entrant-event-sample

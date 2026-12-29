@@ -9,6 +9,7 @@ import com.telamin.fluxtion.builder.DataFlowBuilder;
 import com.telamin.fluxtion.runtime.annotations.OnEventHandler;
 import com.telamin.fluxtion.runtime.annotations.OnTrigger;
 
+// docs:start example-conditional-trigger-children
 public class ConditionalTriggerChildren {
     public static class MyNode {
         @OnEventHandler
@@ -63,3 +64,4 @@ public class ConditionalTriggerChildren {
         processor.tearDown();
     }
 }
+// docs:end example-conditional-trigger-children

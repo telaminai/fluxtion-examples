@@ -10,6 +10,7 @@ import com.telamin.fluxtion.runtime.DataFlow;
 import com.telamin.fluxtion.runtime.annotations.OnTrigger;
 import com.telamin.fluxtion.runtime.flowfunction.FlowSupplier;
 
+// docs:start example-flow-supplier-as-member-variable-sample
 public class FlowSupplierAsMemberVariableSample {
 
     public static void main(String[] args) {
@@ -30,3 +31,4 @@ public class FlowSupplierAsMemberVariableSample {
         }
     }
 }
+// docs:end example-flow-supplier-as-member-variable-sample

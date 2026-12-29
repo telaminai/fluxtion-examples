@@ -10,6 +10,7 @@ import com.telamin.fluxtion.example.reference.node.SubscribeToNodeSample;
 import com.telamin.fluxtion.builder.DataFlowBuilder;
 import com.telamin.fluxtion.runtime.flowfunction.helpers.Collectors;
 
+// docs:start example-trigger-update-sample
 public class TriggerUpdateSample {
 
     public static void main(String[] args) {
@@ -32,3 +33,4 @@ public class TriggerUpdateSample {
         processor.publishSignal("updateMe");
     }
 }
+// docs:end example-trigger-update-sample

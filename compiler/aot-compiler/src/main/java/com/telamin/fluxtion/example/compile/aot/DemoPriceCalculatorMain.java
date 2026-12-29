@@ -8,6 +8,7 @@ import com.telamin.fluxtion.example.compile.aot.pricer.PriceLadder;
 
 import java.util.Random;
 
+// docs:start example-demo-price-calculator-main
 public class DemoPriceCalculatorMain {
 
     public static void main(String[] args) {
@@ -84,3 +85,4 @@ public class DemoPriceCalculatorMain {
         return priceLadders;
     }
 }
+// docs:end example-demo-price-calculator-main

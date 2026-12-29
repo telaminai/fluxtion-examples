@@ -10,6 +10,7 @@ import com.telamin.fluxtion.builder.DataFlowBuilder;
 import com.telamin.fluxtion.runtime.DataFlow;
 import com.telamin.fluxtion.runtime.flowfunction.helpers.Collectors;
 
+// docs:start example-trigger-publish-override-sample
 public class TriggerPublishOverrideSample {
 
     public static void main(String[] args) {
@@ -35,3 +36,4 @@ public class TriggerPublishOverrideSample {
         processor.publishSignal("publishMe");
     }
 }
+// docs:end example-trigger-publish-override-sample

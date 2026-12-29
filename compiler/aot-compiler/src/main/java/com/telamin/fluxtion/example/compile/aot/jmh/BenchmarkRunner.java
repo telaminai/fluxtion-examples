@@ -5,6 +5,7 @@
 
 package com.telamin.fluxtion.example.compile.aot.jmh;
 
+// docs:start example-benchmark-runner
 public class BenchmarkRunner {
 
     public static void main(String[] args) throws Exception {
@@ -17,3 +18,4 @@ public class BenchmarkRunner {
         } else { org.openjdk.jmh.Main.main(args); }
     }
 }
+// docs:end example-benchmark-runner

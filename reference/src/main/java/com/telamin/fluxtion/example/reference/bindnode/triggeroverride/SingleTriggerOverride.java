@@ -10,6 +10,7 @@ import com.telamin.fluxtion.runtime.annotations.OnEventHandler;
 import com.telamin.fluxtion.runtime.annotations.OnTrigger;
 import com.telamin.fluxtion.runtime.annotations.TriggerEventOverride;
 
+// docs:start example-single-trigger-override
 public class SingleTriggerOverride {
     public static class MyNode {
         @OnEventHandler
@@ -56,3 +57,4 @@ public class SingleTriggerOverride {
         processor.onEvent(200);
     }
 }
+// docs:end example-single-trigger-override

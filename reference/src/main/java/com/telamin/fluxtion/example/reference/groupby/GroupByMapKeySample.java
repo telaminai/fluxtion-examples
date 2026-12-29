@@ -11,6 +11,7 @@ import com.telamin.fluxtion.runtime.flowfunction.groupby.GroupBy;
 import com.telamin.fluxtion.runtime.flowfunction.groupby.GroupByKey;
 import com.telamin.fluxtion.runtime.flowfunction.helpers.Aggregates;
 
+// docs:start example-group-by-map-key-sample
 public class GroupByMapKeySample {
 
     public record Pupil(int year, String sex, String name) { }
@@ -32,3 +33,4 @@ public class GroupByMapKeySample {
         processor.onEvent(new Pupil(2015, "Female", "DEMO_7"));
     }
 }
+// docs:end example-group-by-map-key-sample

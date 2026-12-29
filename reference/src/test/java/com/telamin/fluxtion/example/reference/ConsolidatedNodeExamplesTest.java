@@ -8,6 +8,7 @@ import org.junit.jupiter.params.provider.ValueSource;
 import java.util.List;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
+@org.junit.jupiter.api.Tag("interpreted")
 class ConsolidatedNodeExamplesTest {
     @ParameterizedTest(name = "{0}: all six node events and last four values")
     @ValueSource(strings = {"rolling", "front-page"})

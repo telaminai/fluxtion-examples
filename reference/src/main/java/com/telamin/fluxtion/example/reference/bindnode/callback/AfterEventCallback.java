@@ -10,6 +10,7 @@ import com.telamin.fluxtion.runtime.annotations.AfterEvent;
 import com.telamin.fluxtion.runtime.annotations.Initialise;
 import com.telamin.fluxtion.runtime.annotations.OnEventHandler;
 
+// docs:start example-after-event-callback
 public class AfterEventCallback {
     public static class MyNode {
         @Initialise
@@ -40,3 +41,4 @@ public class AfterEventCallback {
         processor.onEvent(23);
     }
 }
+// docs:end example-after-event-callback

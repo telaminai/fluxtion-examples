@@ -19,6 +19,7 @@ import java.time.Duration;
 import java.util.concurrent.atomic.AtomicLong;
 
 /** A bounded loopback-only HTTP demonstration. Port zero asks the OS for a free port. */
+// docs:start example-tutorial-part4
 public class TutorialPart4 {
     public record Request(int latencyMs) {}
     public static void main(String[] args) throws Exception {
@@ -66,3 +67,4 @@ public class TutorialPart4 {
         } finally { server.stop(0); flow.tearDown(); }
     }
 }
+// docs:end example-tutorial-part4

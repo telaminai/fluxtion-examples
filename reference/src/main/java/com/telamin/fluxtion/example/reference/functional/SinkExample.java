@@ -10,6 +10,7 @@ import com.telamin.fluxtion.runtime.DataFlow;
 
 import java.util.function.Consumer;
 
+// docs:start example-sink-example
 public class SinkExample {
 
     public static void main(String[] args) {
@@ -29,3 +30,4 @@ public class SinkExample {
         processor.publishSignal("myIntSignal", 512);
     }
 }
+// docs:end example-sink-example

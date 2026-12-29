@@ -11,6 +11,7 @@ import java.nio.file.*;
 import java.util.*;
 import static org.junit.jupiter.api.Assertions.*;
 
+@org.junit.jupiter.api.Tag("interpreted")
 class LogConfigDemoRunnerTest {
     @TempDir Path directory;
     static class Capture extends AbstractAppender implements AutoCloseable {

@@ -6,6 +6,7 @@ import java.nio.file.*;
 import java.util.List;
 import static org.junit.jupiter.api.Assertions.*;
 
+@org.junit.jupiter.api.Tag("interpreted")
 class StateCheckpointDemoTest {
     @TempDir Path directory;
     private List<String> run(Path input, Path checkpoint) throws Exception {

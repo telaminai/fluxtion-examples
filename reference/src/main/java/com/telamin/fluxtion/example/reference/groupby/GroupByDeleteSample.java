@@ -12,6 +12,7 @@ import com.telamin.fluxtion.runtime.flowfunction.groupby.GroupBy;
 
 import java.util.List;
 
+// docs:start example-group-by-delete-sample
 public class GroupByDeleteSample {
 
     public record Pupil(long pupilId, int year, String name) {}
@@ -54,3 +55,4 @@ public class GroupByDeleteSample {
         }
     }
 }
+// docs:end example-group-by-delete-sample

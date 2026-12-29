@@ -16,6 +16,7 @@ import java.util.Collections;
 import java.util.List;
 import java.util.stream.Collectors;
 
+// docs:start example-group-by-full-outer-join-sample
 public class GroupByFullOuterJoinSample {
 
     public record Pupil(int year, String school, String name) {}
@@ -52,3 +53,4 @@ public class GroupByFullOuterJoinSample {
         return pupils.stream().map(Pupil::name).collect(Collectors.joining(",", "pupils[", "]"));
     }
 }
+// docs:end example-group-by-full-outer-join-sample

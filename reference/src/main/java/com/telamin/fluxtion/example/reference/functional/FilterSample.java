@@ -8,6 +8,7 @@ package com.telamin.fluxtion.example.reference.functional;
 import com.telamin.fluxtion.builder.DataFlowBuilder;
 import com.telamin.fluxtion.runtime.DataFlow;
 
+// docs:start example-filter-sample
 public class FilterSample {
     public static void main(String[] args) {
         DataFlow processor = DataFlowBuilder.subscribe(Integer.class)
@@ -20,3 +21,4 @@ public class FilterSample {
         processor.onEvent(4);
     }
 }
+// docs:end example-filter-sample

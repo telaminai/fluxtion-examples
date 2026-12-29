@@ -13,6 +13,7 @@ import java.util.Map;
 import java.util.TreeMap;
 import java.util.concurrent.atomic.AtomicLong;
 
+// docs:start example-tutorial-part2
 public class TutorialPart2 {
     public record Tick(String symbol, double price) {}
     public record CarTracker(String make, double speed) {}
@@ -58,3 +59,4 @@ public class TutorialPart2 {
         flow.tearDown();
     }
 }
+// docs:end example-tutorial-part2

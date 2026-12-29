@@ -17,6 +17,7 @@ import java.util.Random;
  * Historical parallel-hint example. Runtime 1.2.0 runs these tasks sequentially and
  * reports FLX-1048; do not interpret the hint or this timing as parallel execution.
  */
+// docs:start example-fork-join-support
 public class ForkJoinSupport {
 
     public static class MyNode {
@@ -84,3 +85,4 @@ public class ForkJoinSupport {
         System.out.printf("duration: %d milliseconds%n", Duration.between(start, Instant.now()).toMillis());
     }
 }
+// docs:end example-fork-join-support

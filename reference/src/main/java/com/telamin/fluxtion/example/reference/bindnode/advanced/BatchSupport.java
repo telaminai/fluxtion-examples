@@ -11,6 +11,7 @@ import com.telamin.fluxtion.runtime.annotations.OnBatchPause;
 import com.telamin.fluxtion.runtime.annotations.OnEventHandler;
 import com.telamin.fluxtion.runtime.lifecycle.BatchHandler;
 
+// docs:start example-batch-support
 public class BatchSupport {
     public static class MyNode {
         @OnEventHandler
@@ -43,3 +44,4 @@ public class BatchSupport {
         batchHandler.batchEnd();
     }
 }
+// docs:end example-batch-support

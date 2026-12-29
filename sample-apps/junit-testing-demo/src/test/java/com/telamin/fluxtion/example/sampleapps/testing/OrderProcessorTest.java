@@ -28,6 +28,7 @@ import static org.mockito.Mockito.*;
  * 4. Using sinks to capture outputs with DataFlow.addIntSink
  */
 @ExtendWith(MockitoExtension.class)
+@org.junit.jupiter.api.Tag("interpreted")
 class OrderProcessorTest {
 
     @Mock

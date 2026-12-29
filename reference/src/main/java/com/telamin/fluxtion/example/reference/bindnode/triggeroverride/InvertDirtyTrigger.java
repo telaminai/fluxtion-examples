@@ -9,6 +9,7 @@ import com.telamin.fluxtion.builder.DataFlowBuilder;
 import com.telamin.fluxtion.runtime.annotations.OnEventHandler;
 import com.telamin.fluxtion.runtime.annotations.OnTrigger;
 
+// docs:start example-invert-dirty-trigger
 public class InvertDirtyTrigger {
     public static class MyNode {
         @OnEventHandler
@@ -62,3 +63,4 @@ public class InvertDirtyTrigger {
         processor.onEvent(50);
     }
 }
+// docs:end example-invert-dirty-trigger

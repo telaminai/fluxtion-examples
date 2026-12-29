@@ -8,6 +8,7 @@ import java.nio.file.*;
 import java.util.List;
 import static org.junit.jupiter.api.Assertions.*;
 
+@org.junit.jupiter.api.Tag("interpreted")
 class FileFeedSinkDemoTest {
     @TempDir Path directory;
     @ParameterizedTest(name = "{0}: every input reaches the file sink")

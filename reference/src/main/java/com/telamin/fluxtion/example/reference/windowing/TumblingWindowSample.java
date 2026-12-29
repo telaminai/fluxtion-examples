@@ -11,6 +11,7 @@ import com.telamin.fluxtion.runtime.flowfunction.helpers.Aggregates;
 import java.util.concurrent.atomic.AtomicLong;
 
 /** Fixed inputs and a synthetic clock keep the window boundaries reproducible. */
+// docs:start example-tumbling-window-sample
 public class TumblingWindowSample {
     public static void main(String[] args) {
         DataFlow processor = DataFlowBuilder.subscribe(Integer.class)
@@ -26,3 +27,4 @@ public class TumblingWindowSample {
         processor.tearDown();
     }
 }
+// docs:end example-tumbling-window-sample

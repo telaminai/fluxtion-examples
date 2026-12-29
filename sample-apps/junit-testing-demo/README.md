@@ -6,11 +6,11 @@ check completed business effects without sleeps. Eight cases cover success,
 insufficient stock, declined payment, multiple orders, event delivery, service
 state changes, a feed and a summary sink.
 
-Use the [root build/sign-in instructions](../../README.md), then from this module:
+Use the [root build/sign-in instructions](../../README.md), then explicitly opt in from this module (eight model-building calls per complete run):
 
 ```sh
-mvn test
-mvn test -Dtest=OrderProcessorTest
+mvn -Pcheck-interpreted test
+mvn -Pcheck-interpreted test -Dtest=OrderProcessorTest
 ```
 
 `DataFlowBuilder.build()` has already initialised the graph. A separate public

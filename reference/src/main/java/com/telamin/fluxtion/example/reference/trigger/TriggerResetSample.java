@@ -10,6 +10,7 @@ import com.telamin.fluxtion.builder.DataFlowBuilder;
 import com.telamin.fluxtion.runtime.DataFlow;
 import com.telamin.fluxtion.runtime.flowfunction.helpers.Collectors;
 
+// docs:start example-trigger-reset-sample
 public class TriggerResetSample {
 
     public static void main(String[] args) {
@@ -31,3 +32,4 @@ public class TriggerResetSample {
         processor.onEvent("F");
     }
 }
+// docs:end example-trigger-reset-sample

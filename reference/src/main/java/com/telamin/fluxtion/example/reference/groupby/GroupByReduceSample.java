@@ -8,6 +8,7 @@ package com.telamin.fluxtion.example.reference.groupby;
 import com.telamin.fluxtion.builder.DataFlowBuilder;
 import com.telamin.fluxtion.runtime.flowfunction.helpers.Aggregates;
 
+// docs:start example-group-by-reduce-sample
 public class GroupByReduceSample {
 
     public static void main(String[] args) {
@@ -25,3 +26,4 @@ public class GroupByReduceSample {
         processor.onEvent(2);
     }
 }
+// docs:end example-group-by-reduce-sample

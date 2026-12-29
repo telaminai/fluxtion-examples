@@ -18,6 +18,7 @@ import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicReference;
 
 /** A finite, newline-terminated input file; do not change it during this run. */
+// docs:start example-file-feed-sink-demo
 public class FileFeedSinkDemo {
     public static void main(String[] args) throws Exception {
         Path input = Path.of(args.length > 0 ? args[0] : "./data/input.txt").toAbsolutePath();
@@ -60,3 +61,4 @@ public class FileFeedSinkDemo {
         if (failure.get() != null) throw new IllegalStateException("File processing failed", failure.get());
     }
 }
+// docs:end example-file-feed-sink-demo

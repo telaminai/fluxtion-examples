@@ -9,6 +9,7 @@ import com.telamin.fluxtion.builder.DataFlowBuilder;
 import com.telamin.fluxtion.runtime.DataFlow;
 import com.telamin.fluxtion.runtime.flowfunction.Stateful;
 
+// docs:start example-reset-function-sample
 public class ResetFunctionSample {
 
     public static void main(String[] args) {
@@ -43,3 +44,4 @@ public class ResetFunctionSample {
         }
     }
 }
+// docs:end example-reset-function-sample

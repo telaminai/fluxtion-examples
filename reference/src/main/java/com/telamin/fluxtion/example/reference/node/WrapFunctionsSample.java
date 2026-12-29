@@ -10,6 +10,7 @@ import com.telamin.fluxtion.example.reference.MyFunctions;
 import com.telamin.fluxtion.builder.DataFlowBuilder;
 import com.telamin.fluxtion.runtime.DataFlow;
 
+// docs:start example-wrap-functions-sample
 public class WrapFunctionsSample {
 
     public static void main(String[] args) {
@@ -42,3 +43,4 @@ public class WrapFunctionsSample {
         processor.onEvent("ALL CAPS");
     }
 }
+// docs:end example-wrap-functions-sample

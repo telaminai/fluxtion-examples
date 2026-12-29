@@ -12,6 +12,7 @@ import com.telamin.fluxtion.runtime.annotations.Start;
 import com.telamin.fluxtion.runtime.annotations.Stop;
 
 
+// docs:start example-tutorial-part3
 public class TutorialPart3 {
     // Event
     public record SensorReading(String deviceId, double value) {
@@ -86,3 +87,4 @@ public class TutorialPart3 {
         }
     }
 }
+// docs:end example-tutorial-part3

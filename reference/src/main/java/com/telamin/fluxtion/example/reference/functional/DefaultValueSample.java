@@ -9,6 +9,7 @@ package com.telamin.fluxtion.example.reference.functional;
 import com.telamin.fluxtion.builder.DataFlowBuilder;
 import com.telamin.fluxtion.runtime.DataFlow;
 
+// docs:start example-default-value-sample
 public class DefaultValueSample {
     public static void main(String[] args) {
         var strings = DataFlowBuilder.subscribe(String.class).defaultValue("200");
@@ -19,3 +20,4 @@ public class DefaultValueSample {
         processor.onEvent(55);
     }
 }
+// docs:end example-default-value-sample

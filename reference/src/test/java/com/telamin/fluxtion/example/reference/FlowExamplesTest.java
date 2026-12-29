@@ -8,6 +8,7 @@ import java.util.List;
 import java.util.stream.Stream;
 import static org.junit.jupiter.api.Assertions.*;
 
+@org.junit.jupiter.api.Tag("interpreted")
 class FlowExamplesTest {
     static Stream<Arguments> exactCases() {
         return Stream.of(

@@ -11,6 +11,7 @@ import com.telamin.fluxtion.runtime.annotations.Start;
 import com.telamin.fluxtion.runtime.annotations.Stop;
 import com.telamin.fluxtion.runtime.annotations.TearDown;
 
+// docs:start example-lifecycle-callback
 public class LifecycleCallback {
     public static class MyNode {
 
@@ -46,3 +47,4 @@ public class LifecycleCallback {
         processor.tearDown();
     }
 }
+// docs:end example-lifecycle-callback

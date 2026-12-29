@@ -9,6 +9,7 @@ import com.telamin.fluxtion.builder.DataFlowBuilder;
 import com.telamin.fluxtion.runtime.annotations.OnEventHandler;
 import com.telamin.fluxtion.runtime.event.Signal;
 
+// docs:start example-variable-filtering
 public class VariableFiltering {
     public static class MyNode {
         private final String name;
@@ -36,3 +37,4 @@ public class VariableFiltering {
         processor.publishIntSignal("C", 100);
     }
 }
+// docs:end example-variable-filtering

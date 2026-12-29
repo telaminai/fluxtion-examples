@@ -15,6 +15,7 @@ import lombok.Value;
 import java.util.List;
 import java.util.stream.Collectors;
 
+// docs:start example-multi-join-sample
 public class MultiJoinSample {
 
     public static void main(String[] args) {
@@ -93,3 +94,4 @@ public class MultiJoinSample {
         String dependentName;
     }
 }
+// docs:end example-multi-join-sample

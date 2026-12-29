@@ -9,6 +9,7 @@ import com.telamin.fluxtion.builder.DataFlowBuilder;
 import com.telamin.fluxtion.runtime.DataFlow;
 import com.telamin.fluxtion.runtime.flowfunction.groupby.GroupBy;
 
+// docs:start example-group-by-to-list-sample
 public class GroupByToListSample {
     public record ResetList() { }
 
@@ -30,3 +31,4 @@ public class GroupByToListSample {
         processor.onEvent(new ResetList());
     }
 }
+// docs:end example-group-by-to-list-sample

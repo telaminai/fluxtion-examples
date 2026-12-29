@@ -6,6 +6,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.List;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
+@org.junit.jupiter.api.Tag("interpreted")
 class TutorialHttpTest {
     @Test void loopbackHealthAndMetricsReflectTheCompletedWindow() throws Exception {
         var bytes = new java.io.ByteArrayOutputStream();

@@ -15,6 +15,7 @@ import java.util.TimeZone;
 import java.util.Date;
 import java.util.concurrent.atomic.LongAdder;
 
+// docs:start example-clock-example
 public class ClockExample {
 
     public static void main(String[] args) {
@@ -51,3 +52,4 @@ public class ClockExample {
         }
     }
 }
+// docs:end example-clock-example

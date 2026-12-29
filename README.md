@@ -11,19 +11,30 @@ Use JDK 21 and Maven 3.9+. The root POM pins BOM 1.1.0 (runtime/API 1.2.0,
 compiler/builder 1.1.0) and Maven plugin 1.3.5. Child modules inherit these versions.
 Dependencies resolve from Maven Central and Fluxtion's public Repsy repository.
 
-The DSL examples intentionally retain `DataFlowBuilder.build()`: they construct
-interpreted processors, rather than generated Java. Building their graph needs the
-supported model service and sign-in. The four AOT modules ship generated Java and
-request stamps: unchanged generation inputs reuse those sources without a generation
-request. Executing a shipped AOT processor does not require sign-in.
+**The default build makes no compiler/model-service calls and needs no sign-in.**
+It compiles all examples and runs only service-free checks, including the committed
+AOT processors. Dependencies still need to be downloaded on a fresh machine.
 
 ```sh
-mvn fluxtion:login
 mvn clean package
 mvn package
 ```
 
-`package` runs output checks as well as compiling. A second unchanged build should
+Interpreted checks are opt-in: **`-Pcheck-interpreted` makes approximately 96 model
+construction calls per full test run**, before any server-side caching or retries.
+Do not enable it just to browse the examples. It needs compiler sign-in and allowance:
+
+```sh
+mvn fluxtion:login
+mvn -Pcheck-interpreted test
+```
+
+The DSL examples intentionally retain `DataFlowBuilder.build()`. Running one normally
+constructs one interpreted graph through the model service. AOT examples instead use
+committed generated Java and request stamps; unchanged inputs reuse those sources.
+Executing a shipped AOT processor does not require sign-in.
+
+`package` runs service-free output and documentation-marker checks as well as compiling. A second unchanged build should
 report reuse for the four AOT processors. Those modules compile graph definitions
 first, scan into `target/fluxtion-staging`, compile the generated code, then promote
 it into the source tree. Hosts that import generated classes compile afterwards.
@@ -37,11 +48,11 @@ mvn -pl compiler/aot-compiler -Pregen package
 
 Generation is a service operation. `-DskipFluxtion` compiles the checked-in processors
 without verifying generation inputs; it is not a substitute for regeneration after
-a graph change. DSL tests still need graph construction even when AOT scan is skipped.
+a graph change. The interpreted profile still needs graph construction even when AOT scan is skipped.
 
 ## Run an example
 
-From the repository root, after building and signing in:
+From the repository root, after building and signing in. Each following DSL launch makes one model-building call:
 
 ```sh
 mvn -pl getting-started exec:java -Dexec.mainClass=com.telamin.fluxtion.example.HelloFluxtion

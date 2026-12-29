@@ -13,6 +13,7 @@ import com.telamin.fluxtion.runtime.callback.DirtyStateMonitor;
 import com.telamin.fluxtion.runtime.flowfunction.FlowSupplier;
 import com.telamin.fluxtion.runtime.node.NamedNode;
 
+// docs:start example-dirty-state-monitor-example
 public class DirtyStateMonitorExample {
     public static class TriggeredChild implements NamedNode {
         @Inject
@@ -65,3 +66,4 @@ public class DirtyStateMonitorExample {
         processor.triggerCalculation();
     }
 }
+// docs:end example-dirty-state-monitor-example

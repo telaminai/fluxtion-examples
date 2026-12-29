@@ -8,6 +8,7 @@ package com.telamin.fluxtion.example.reference.node;
 import com.telamin.fluxtion.builder.DataFlowBuilder;
 import com.telamin.fluxtion.runtime.DataFlow;
 
+// docs:start example-map-node-supplier-sample
 public class MapNodeSupplierSample {
     public static void main(String[] args) {
         String example = args.length == 0 ? "supplier" : args[0];
@@ -47,3 +48,4 @@ public class MapNodeSupplierSample {
         }
     }
 }
+// docs:end example-map-node-supplier-sample

@@ -7,6 +7,7 @@ import java.io.PrintStream;
 import java.nio.charset.StandardCharsets;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
+@org.junit.jupiter.api.Tag("interpreted")
 class HelloFluxtionTest {
     @ParameterizedTest(name = "{0}: exact output")
     @CsvSource({"hello,msg:HELLO|msg:WORLD", "map,string in aaa|string in bbb", "subscribe,string in AAA|string in BBB"})

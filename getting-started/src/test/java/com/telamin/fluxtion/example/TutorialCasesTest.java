@@ -8,6 +8,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.List;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
+@org.junit.jupiter.api.Tag("interpreted")
 class TutorialCasesTest {
     private static List<String> output(Runnable run) {
         var bytes = new ByteArrayOutputStream();

@@ -8,6 +8,7 @@ package com.telamin.fluxtion.example.reference.bindnode.subscribe;
 import com.telamin.fluxtion.builder.DataFlowBuilder;
 import com.telamin.fluxtion.runtime.annotations.OnEventHandler;
 
+// docs:start example-multiple-event-types
 public class MultipleEventTypes {
 
     public static class MyNode {
@@ -33,3 +34,4 @@ public class MultipleEventTypes {
         processor.onEvent(16);
     }
 }
+// docs:end example-multiple-event-types

@@ -13,6 +13,7 @@ import com.telamin.fluxtion.runtime.flowfunction.helpers.Aggregates;
 import java.util.TreeMap;
 import java.util.concurrent.atomic.AtomicLong;
 
+// docs:start example-tumbling-group-by-sample
 public class TumblingGroupBySample {
     public record Trade(String symbol, String client, int amountTraded) {}
 
@@ -49,3 +50,4 @@ public class TumblingGroupBySample {
         return result;
     }
 }
+// docs:end example-tumbling-group-by-sample

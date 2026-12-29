@@ -15,6 +15,7 @@ import java.util.Collections;
 import java.util.List;
 import java.util.stream.Collectors;
 
+// docs:start example-group-by-right-outer-join-sample
 public class GroupByRightOuterJoinSample {
     public record Pupil(int year, String school, String name) {}
 
@@ -49,3 +50,4 @@ public class GroupByRightOuterJoinSample {
         return pupils.stream().map(Pupil::name).collect(Collectors.joining(",", "pupils[", "]"));
     }
 }
+// docs:end example-group-by-right-outer-join-sample

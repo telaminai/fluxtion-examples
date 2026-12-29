@@ -13,6 +13,7 @@ import com.telamin.fluxtion.runtime.annotations.OnParentUpdate;
 import com.telamin.fluxtion.runtime.annotations.OnTrigger;
 import com.telamin.fluxtion.runtime.event.Signal;
 
+// docs:start example-collection-support
 public class CollectionSupport {
     public static class MyNode {
         @FilterId
@@ -66,3 +67,4 @@ public class CollectionSupport {
         processor.publishIntSignal("C", 200);
     }
 }
+// docs:end example-collection-support

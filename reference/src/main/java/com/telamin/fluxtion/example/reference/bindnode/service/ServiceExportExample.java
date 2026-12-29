@@ -9,6 +9,7 @@ import com.telamin.fluxtion.builder.DataFlowBuilder;
 import com.telamin.fluxtion.runtime.annotations.ExportService;
 import com.telamin.fluxtion.runtime.annotations.OnEventHandler;
 
+// docs:start example-service-export-example
 public class ServiceExportExample {
 
     public static class MyNode implements @ExportService OrderListener {
@@ -41,3 +42,4 @@ public class ServiceExportExample {
         orderListener.orderComplete("test-order-2");
     }
 }
+// docs:end example-service-export-example

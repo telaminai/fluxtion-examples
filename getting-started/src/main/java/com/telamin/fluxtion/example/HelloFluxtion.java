@@ -9,6 +9,7 @@ package com.telamin.fluxtion.example;
 import com.telamin.fluxtion.builder.DataFlowBuilder;
 import com.telamin.fluxtion.runtime.DataFlow;
 
+// docs:start example-hello-fluxtion
 public class HelloFluxtion {
     public static void main(String[] args) {
         String example = args.length == 0 ? "hello" : args[0];
@@ -37,3 +38,4 @@ public class HelloFluxtion {
         dataFlow.tearDown();
     }
 }
+// docs:end example-hello-fluxtion

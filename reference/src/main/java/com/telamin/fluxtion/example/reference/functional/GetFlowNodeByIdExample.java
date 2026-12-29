@@ -9,6 +9,7 @@ import com.telamin.fluxtion.builder.DataFlowBuilder;
 import com.telamin.fluxtion.runtime.DataFlow;
 import com.telamin.fluxtion.runtime.flowfunction.helpers.Mappers;
 
+// docs:start example-get-flow-node-by-id-example
 public class GetFlowNodeByIdExample {
     public static void main(String[] args) throws NoSuchFieldException {
         DataFlow processor = DataFlowBuilder.subscribe(String.class)
@@ -33,3 +34,4 @@ public class GetFlowNodeByIdExample {
         System.out.println("Monday count:" + mondayCheckerCount);
     }
 }
+// docs:end example-get-flow-node-by-id-example

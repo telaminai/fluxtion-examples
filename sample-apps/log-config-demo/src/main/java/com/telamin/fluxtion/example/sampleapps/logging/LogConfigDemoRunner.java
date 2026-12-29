@@ -19,6 +19,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 
 @Log4j2
+// docs:start example-log-config-demo-runner
 public class LogConfigDemoRunner {
     public static void main(String[] args) throws Exception {
         // Route JUL (java.util.logging) through Log4j2
@@ -56,3 +57,4 @@ public class LogConfigDemoRunner {
         log.info("All input logged; stopped.");
     }
 }
+// docs:end example-log-config-demo-runner

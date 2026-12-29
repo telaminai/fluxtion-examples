@@ -10,6 +10,7 @@ import com.telamin.fluxtion.runtime.annotations.OnEventHandler;
 import com.telamin.fluxtion.runtime.annotations.OnTrigger;
 import com.telamin.fluxtion.runtime.annotations.PushReference;
 
+// docs:start example-push-trigger
 public class PushTrigger {
     public static class MyNode {
         @PushReference
@@ -52,3 +53,4 @@ public class PushTrigger {
         processor.onEvent("PUSH - test 2");
     }
 }
+// docs:end example-push-trigger

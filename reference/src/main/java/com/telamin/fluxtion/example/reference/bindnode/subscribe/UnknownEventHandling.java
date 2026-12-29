@@ -10,6 +10,7 @@ import com.telamin.fluxtion.runtime.annotations.OnEventHandler;
 
 import java.util.Collections;
 
+// docs:start example-unknown-event-handling
 public class UnknownEventHandling {
 
     public static void main(String[] args) {
@@ -33,3 +34,4 @@ public class UnknownEventHandling {
         }
     }
 }
+// docs:end example-unknown-event-handling

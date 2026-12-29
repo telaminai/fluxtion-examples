@@ -6,6 +6,7 @@ import org.junit.jupiter.api.Test;
 import java.util.List;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
+@org.junit.jupiter.api.Tag("interpreted")
 class WindowCasesTest {
     @Test void slidingSumWaitsForFourBucketsThenExpiresTheFirst() {
         assertEquals(List.of("sliding sum:100", "sliding sum:90"), ExampleOutput.capture(

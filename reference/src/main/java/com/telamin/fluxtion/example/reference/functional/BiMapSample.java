@@ -8,6 +8,7 @@ package com.telamin.fluxtion.example.reference.functional;
 import com.telamin.fluxtion.builder.DataFlowBuilder;
 import com.telamin.fluxtion.runtime.DataFlow;
 
+// docs:start example-bi-map-sample
 public class BiMapSample {
     public static void main(String[] args) {
         var strings = DataFlowBuilder.subscribe(String.class);
@@ -20,3 +21,4 @@ public class BiMapSample {
         processor.onEvent(55);
     }
 }
+// docs:end example-bi-map-sample

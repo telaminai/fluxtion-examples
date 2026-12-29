@@ -6,6 +6,7 @@ import org.junit.jupiter.params.provider.ValueSource;
 import java.util.List;
 import static org.junit.jupiter.api.Assertions.*;
 
+@org.junit.jupiter.api.Tag("interpreted")
 class GroupingExamplesTest {
     private List<String> run(String name) { return AnnotatedNodeExamplesTest.run("groupby." + name); }
     private List<String> joins(String name) { return run(name).stream().filter(s -> s.startsWith("join:")).toList(); }

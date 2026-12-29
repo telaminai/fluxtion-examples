@@ -9,6 +9,7 @@ import com.telamin.fluxtion.builder.DataFlowBuilder;
 import com.telamin.fluxtion.runtime.annotations.OnEventHandler;
 import com.telamin.fluxtion.runtime.annotations.OnTrigger;
 
+// docs:start example-no-propagate-handler
 public class NoPropagateHandler {
     public static class MyNode {
         @OnEventHandler
@@ -48,3 +49,4 @@ public class NoPropagateHandler {
         processor.onEvent(200);
     }
 }
+// docs:end example-no-propagate-handler

@@ -26,6 +26,7 @@ import java.util.concurrent.atomic.AtomicInteger;
  * processed in previous runs). Events that pass are printed to the console, and then the
  * CheckpointFilter persists the line number as the last processed id.
  */
+// docs:start example-state-checkpoint-demo
 public class StateCheckpointDemo {
     public static void main(String[] args) throws Exception {
         String inputPath = args.length > 0 ? args[0] : "./data/input.txt";
@@ -77,3 +78,4 @@ public class StateCheckpointDemo {
         if (failure.get() != null) throw new IllegalStateException("Checkpoint processing failed", failure.get());
     }
 }
+// docs:end example-state-checkpoint-demo

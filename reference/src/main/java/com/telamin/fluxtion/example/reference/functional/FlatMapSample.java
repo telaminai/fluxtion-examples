@@ -10,6 +10,7 @@ import com.telamin.fluxtion.runtime.DataFlow;
 
 import java.util.Arrays;
 
+// docs:start example-flat-map-sample
 public class FlatMapSample {
 
     public static void main(String[] args) {
@@ -23,3 +24,4 @@ public class FlatMapSample {
         processor.onEvent("2,3,5,7,11");
     }
 }
+// docs:end example-flat-map-sample

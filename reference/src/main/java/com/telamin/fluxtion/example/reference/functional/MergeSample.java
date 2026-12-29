@@ -9,6 +9,7 @@ import com.telamin.fluxtion.builder.DataFlowBuilder;
 import com.telamin.fluxtion.runtime.DataFlow;
 import com.telamin.fluxtion.runtime.flowfunction.helpers.Mappers;
 
+// docs:start example-merge-sample
 public class MergeSample {
     public static void main(String[] args) {
         DataFlow processor = DataFlowBuilder.merge(
@@ -23,3 +24,4 @@ public class MergeSample {
         processor.onEvent(123);
     }
 }
+// docs:end example-merge-sample

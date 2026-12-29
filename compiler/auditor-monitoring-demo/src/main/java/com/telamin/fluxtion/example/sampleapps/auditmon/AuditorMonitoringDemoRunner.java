@@ -3,6 +3,7 @@ package com.telamin.fluxtion.example.sampleapps.auditmon;
 import com.telamin.fluxtion.example.sampleapps.auditmon.generated.AuditorMonitoringProcessor;
 import com.telamin.fluxtion.runtime.DataFlow;
 
+// docs:start example-auditor-monitoring-demo-runner
 public class AuditorMonitoringDemoRunner {
 
     public static void main(String[] args) throws Exception {
@@ -16,3 +17,4 @@ public class AuditorMonitoringDemoRunner {
         df.tearDown();
     }
 }
+// docs:end example-auditor-monitoring-demo-runner

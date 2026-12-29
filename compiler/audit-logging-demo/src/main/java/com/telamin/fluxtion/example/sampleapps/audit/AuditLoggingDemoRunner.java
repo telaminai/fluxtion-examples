@@ -4,6 +4,7 @@ import com.telamin.fluxtion.example.sampleapps.audit.generated.AuditLoggingProce
 import java.util.function.Consumer;
 import org.apache.logging.log4j.LogManager;
 
+// docs:start example-audit-logging-demo-runner
 public class AuditLoggingDemoRunner {
     public static void main(String[] args) {
         run(record -> LogManager.getLogger("dataflow.order").info(record));
@@ -32,3 +33,4 @@ public class AuditLoggingDemoRunner {
         } finally { flow.tearDown(); }
     }
 }
+// docs:end example-audit-logging-demo-runner

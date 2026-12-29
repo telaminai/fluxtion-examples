@@ -12,6 +12,7 @@ import com.telamin.fluxtion.runtime.annotations.builder.Inject;
 import com.telamin.fluxtion.runtime.callback.EventDispatcher;
 import lombok.Data;
 
+// docs:start example-call-back-example
 public class CallBackExample {
     public static class MyCallbackNode {
 
@@ -65,3 +66,4 @@ public class CallBackExample {
         processor.onEvent("20,45,89");
     }
 }
+// docs:end example-call-back-example

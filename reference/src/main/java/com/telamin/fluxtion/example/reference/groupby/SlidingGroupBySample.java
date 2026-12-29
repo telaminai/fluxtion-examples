@@ -13,6 +13,7 @@ import com.telamin.fluxtion.runtime.flowfunction.helpers.Aggregates;
 import java.util.TreeMap;
 import java.util.concurrent.atomic.AtomicLong;
 
+// docs:start example-sliding-group-by-sample
 public class SlidingGroupBySample {
     public record Trade(String symbol, String client, int amountTraded) {}
 
@@ -51,3 +52,4 @@ public class SlidingGroupBySample {
         return result;
     }
 }
+// docs:end example-sliding-group-by-sample

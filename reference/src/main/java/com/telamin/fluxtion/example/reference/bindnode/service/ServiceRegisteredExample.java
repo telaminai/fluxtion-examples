@@ -9,6 +9,7 @@ import com.telamin.fluxtion.builder.DataFlowBuilder;
 import com.telamin.fluxtion.runtime.annotations.OnEventHandler;
 import com.telamin.fluxtion.runtime.annotations.runtime.ServiceRegistered;
 
+// docs:start example-service-registered-example
 public class ServiceRegisteredExample {
 
     public static class MyNode{
@@ -33,3 +34,4 @@ public class ServiceRegisteredExample {
         processor.registerService(new CacheImpl(), Cache.class, "myCache");
     }
 }
+// docs:end example-service-registered-example
