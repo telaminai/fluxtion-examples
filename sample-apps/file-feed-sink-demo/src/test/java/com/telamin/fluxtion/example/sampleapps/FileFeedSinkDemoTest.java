@@ -32,6 +32,17 @@ class FileFeedSinkDemoTest {
                 .lines().filter(line -> line.startsWith("read file in:")).toList());
         assertFalse(Files.exists(output));
     }
+    @Test void outputAliasCannotAppendToTheInput() throws Exception {
+        Path input = directory.resolve("input.txt"), alias = directory.resolve("alias.txt");
+        // Empty input keeps the wrong-result control finite if the alias guard is removed.
+        Files.writeString(input, "");
+        assertThrows(IllegalArgumentException.class,
+                () -> FileFeedSinkDemo.main(new String[]{input.toString(), input.toString()}));
+        Files.createSymbolicLink(alias, input.getFileName());
+        assertThrows(IllegalArgumentException.class,
+                () -> FileFeedSinkDemo.main(new String[]{input.toString(), alias.toString()}));
+        assertEquals("", Files.readString(input));
+    }
     @Test void incompleteLastLineIsRefusedBeforeWriting() throws Exception {
         Path input = directory.resolve("input.txt"), output = directory.resolve("absent.txt");
         Files.writeString(input, "partial");
