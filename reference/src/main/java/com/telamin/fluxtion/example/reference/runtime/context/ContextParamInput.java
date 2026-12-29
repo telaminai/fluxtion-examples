@@ -1,5 +1,5 @@
 /*
- * SPDX-File Copyright: © 2025.  Gregory Higgins <greg.higgins@v12technology.com>
+ * SPDX-File Copyright: © 2025.  Gregory Higgins
  * SPDX-License-Identifier: GPL-3.0-only
  */
 
@@ -37,9 +37,12 @@ public class ContextParamInput {
 
         processor.addContextParameter("myContextParam1", "[param1: update 1]");
         processor.start();
+        processor.stop();
 
         processor.addContextParameter("myContextParam1", "[param1: update 2]");
         processor.addContextParameter("myContextParam2", "[param2: update 1]");
         processor.start();
+        processor.stop();
+        processor.tearDown();
     }
 }

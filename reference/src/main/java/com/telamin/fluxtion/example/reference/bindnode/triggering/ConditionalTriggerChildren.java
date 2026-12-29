@@ -1,5 +1,5 @@
 /*
- * SPDX-File Copyright: © 2025.  Gregory Higgins <greg.higgins@v12technology.com>
+ * SPDX-File Copyright: © 2025.  Gregory Higgins
  * SPDX-License-Identifier: GPL-3.0-only
  */
 
@@ -19,9 +19,12 @@ public class ConditionalTriggerChildren {
     }
 
     public static class MyNode2 {
+        private final boolean unconditional;
+
+        public MyNode2(boolean unconditional) { this.unconditional = unconditional; }
         @OnEventHandler
         public boolean handleStringEvent(int intToProcess) {
-            boolean propagate = intToProcess > 100;
+            boolean propagate = unconditional || intToProcess > 100;
             System.out.println("conditional propagate:" + propagate);
             return propagate;
         }
@@ -44,8 +47,12 @@ public class ConditionalTriggerChildren {
     }
 
     public static void main(String[] args) {
+        String example = args.length == 0 ? "conditional" : args[0];
+        if (!example.equals("conditional") && !example.equals("always")) {
+            throw new IllegalArgumentException("Use conditional or always");
+        }
         var processor = DataFlowBuilder
-                .subscribeToNode(new Child(new MyNode(), new MyNode2()))
+                .subscribeToNode(new Child(new MyNode(), new MyNode2(example.equals("always"))))
                 .build();
 
         processor.onEvent("test");
@@ -53,5 +60,6 @@ public class ConditionalTriggerChildren {
         processor.onEvent(200);
         System.out.println();
         processor.onEvent(50);
+        processor.tearDown();
     }
 }

@@ -1,5 +1,5 @@
 /*
- * SPDX-File Copyright: © 2025.  Gregory Higgins <greg.higgins@v12technology.com>
+ * SPDX-File Copyright: © 2025.  Gregory Higgins
  * SPDX-License-Identifier: GPL-3.0-only
  */
 
@@ -20,7 +20,7 @@ public class AfterTriggerCallback {
         @OnEventHandler
         public boolean handleStringEvent(String stringToProcess) {
             System.out.println("MyNode::handleStringEvent received:" + stringToProcess);
-            return true;
+            return !stringToProcess.equals("NO_CHANGE");
         }
 
         @AfterTrigger
@@ -37,6 +37,7 @@ public class AfterTriggerCallback {
         System.out.println();
         processor.onEvent("TEST");
         System.out.println();
+        processor.onEvent("NO_CHANGE");
         processor.onEvent(23);
     }
 }

@@ -24,43 +24,42 @@
         <dependency>
             <groupId>com.telamin.fluxtion</groupId>
             <artifactId>fluxtion-builder</artifactId>
-            <version>${fluxtion.version}</version>
         </dependency>
         <dependency>
             <groupId>com.telamin.fluxtion</groupId>
             <artifactId>fluxtion-runtime</artifactId>
-            <version>${fluxtion.version}</version>
         </dependency>
         <!-- Log4j2: JUL bridge, API, and Core implementation -->
         <dependency>
             <groupId>org.apache.logging.log4j</groupId>
             <artifactId>log4j-jul</artifactId>
-            <version>2.23.1</version>
+            <version>${log4j.version}</version>
         </dependency>
         <dependency>
             <groupId>org.apache.logging.log4j</groupId>
             <artifactId>log4j-api</artifactId>
-            <version>2.23.1</version>
+            <version>${log4j.version}</version>
         </dependency>
         <dependency>
             <groupId>org.apache.logging.log4j</groupId>
             <artifactId>log4j-core</artifactId>
-            <version>2.23.1</version>
+            <version>${log4j.version}</version>
         </dependency>
         <!-- YAML support for Log4j2 configuration files -->
         <dependency>
             <groupId>com.fasterxml.jackson.dataformat</groupId>
             <artifactId>jackson-dataformat-yaml</artifactId>
-            <version>2.17.2</version>
+            <version>${jackson.version}</version>
         </dependency>
     </dependencies>
 
     <build>
+        <resources><resource><directory>${project.basedir}</directory><includes><include>log4j2.yaml</include></includes></resource></resources>
         <plugins>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>
-                <version>3.8.1</version>
+                <version>${maven.compiler.plugin.version}</version>
                 <configuration>
                     <release>21</release>
                 </configuration>
@@ -68,7 +67,7 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-jar-plugin</artifactId>
-                <version>3.3.0</version>
+                <version>${maven.jar.version}</version>
                 <configuration>
                     <archive>
                         <manifest>
@@ -81,7 +80,7 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-shade-plugin</artifactId>
-                <version>3.5.0</version>
+                <version>${maven.shade.version}</version>
                 <executions>
                     <execution>
                         <phase>package</phase>
@@ -104,7 +103,7 @@
             <plugin>
                 <groupId>org.codehaus.mojo</groupId>
                 <artifactId>exec-maven-plugin</artifactId>
-                <version>3.3.0</version>
+                <version>${maven.exec.version}</version>
                 <configuration>
                     <mainClass>com.telamin.fluxtion.example.sampleapps.logging.LogConfigDemoRunner</mainClass>
                 </configuration>
@@ -119,7 +118,7 @@
                             <arguments>
                                 <argument>--add-opens=java.base/jdk.internal.misc=ALL-UNNAMED</argument>
                                 <argument>-Djava.util.logging.manager=org.apache.logging.log4j.jul.LogManager</argument>
-                                <argument>-Dlog4j.configurationFile=${project.basedir}/src/main/resources/log4j2.yaml</argument>
+                                <argument>-Dlog4j.configurationFile=${project.basedir}/log4j2.yaml</argument>
                                 <argument>-cp</argument>
                                 <argument>%classpath</argument>
                                 <argument>com.telamin.fluxtion.example.sampleapps.logging.LogConfigDemoRunner</argument>

@@ -1,5 +1,5 @@
 /*
- * SPDX-File Copyright: © 2025.  Gregory Higgins <greg.higgins@v12technology.com>
+ * SPDX-File Copyright: © 2025.  Gregory Higgins
  * SPDX-License-Identifier: GPL-3.0-only
  */
 
@@ -31,17 +31,18 @@ public class DateRangeAggregate implements AggregateFlowFunction<LocalDate, Stri
     }
 
     @Override
+    public boolean deductSupported() {
+        // A minimum and maximum cannot identify the next bounds after a value is removed.
+        return false;
+    }
+
+    @Override
     public String aggregate(LocalDate input) {
-        startDate = startDate == null ? input : startDate;
-        endDate = endDate == null ? input : endDate;
-        if (input.isBefore(startDate)) {
-            startDate = input;
-        } else if (input.isAfter(endDate)) {
-            endDate = input;
-        } else {
-            //RETURN NULL -> NO CHANGE NOTIFICATIONS FIRED
-            return null;
+        if (startDate != null && !input.isBefore(startDate) && !input.isAfter(endDate)) {
+            return null; // unchanged range: no new publication
         }
+        startDate = startDate == null || input.isBefore(startDate) ? input : startDate;
+        endDate = endDate == null || input.isAfter(endDate) ? input : endDate;
         message = formatter.format(startDate) + " - " + formatter.format(endDate);
         return message;
     }

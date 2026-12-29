@@ -10,8 +10,9 @@ public class AuditorMonitoringDemoRunner {
         df.init();
 
         // Drive some events
-        df.onEvent(new Trade("t1", "AAPL", 100, 210.5));
-        df.onEvent(new Trade("t2", "MSFT", 250, 320.1));
-        df.onEvent(new Trade("t3", "NVDA", 10, 950.0));
+        df.onEvent(new Trade("t1", "DEMO_A", 100, 210.5));
+        df.onEvent(new Trade("t2", "DEMO_B", 250, 320.1));
+        df.onEvent(new Trade("t3", "DEMO_C", 10, 950.0));
+        df.tearDown();
     }
 }

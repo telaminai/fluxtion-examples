@@ -1,5 +1,5 @@
 /*
- * SPDX-File Copyright: © 2025.  Gregory Higgins <greg.higgins@v12technology.com>
+ * SPDX-File Copyright: © 2025.  Gregory Higgins
  * SPDX-License-Identifier: GPL-3.0-only
  */
 
@@ -8,30 +8,43 @@ package com.telamin.fluxtion.example.reference.windowing;
 import com.telamin.fluxtion.builder.DataFlowBuilder;
 import com.telamin.fluxtion.runtime.DataFlow;
 import com.telamin.fluxtion.runtime.flowfunction.helpers.Aggregates;
-import lombok.SneakyThrows;
+import java.util.concurrent.atomic.AtomicLong;
 
-import java.util.Random;
-import java.util.concurrent.Executors;
-import java.util.concurrent.ScheduledExecutorService;
-import java.util.concurrent.TimeUnit;
-
+/** Fixed inputs and a synthetic clock keep the window boundaries reproducible. */
 public class SlidingWindowSample {
-
-    @SneakyThrows
+    public record CarTracker(String id, double speed) {}
     public static void main(String[] args) {
-        DataFlow processor = DataFlowBuilder.subscribe(Integer.class)
-                .slidingAggregate(Aggregates.intSumFactory(), 300, 4)
-                .console("current sliding 1.2 second sum:{} timeDelta:%dt")
-                .build();
-
-        Random rand = new Random();
-
-        try (ScheduledExecutorService executor = Executors.newSingleThreadScheduledExecutor()) {
-            executor.scheduleAtFixedRate(
-                    () -> processor.onEvent(rand.nextInt(100)),
-                    10, 10, TimeUnit.MILLISECONDS);
-            Thread.sleep(4_000);
+        String example = args.length == 0 ? "sum" : args[0];
+        DataFlow processor;
+        int period;
+        int count;
+        if (example.equals("sum")) {
+            processor = DataFlowBuilder.subscribe(Integer.class)
+                    .slidingAggregate(Aggregates.intSumFactory(), 300, 4)
+                    .console("sliding sum:{}").build();
+            period = 300;
+            count = 4;
+        } else if (example.equals("average")) {
+            processor = DataFlowBuilder.subscribe(CarTracker::speed)
+                    .slidingAggregate(Aggregates.doubleAverageFactory(), 200, 5)
+                    .map(value -> "average speed: " + value.intValue() + " km/h")
+                    .sink("average car speed").build();
+            processor.addSink("average car speed", System.out::println);
+            period = 200;
+            count = 5;
+        } else { throw new IllegalArgumentException("Use sum or average"); }
+        AtomicLong clock = new AtomicLong();
+        processor.setClockStrategy(clock::get);
+        for (int i = 0; i < count; i++) {
+            clock.set((long)i * period);
+            processor.onEvent(new Object()); // close the previous bucket before adding new data
+            if (example.equals("sum")) processor.onEvent((i + 1) * 10);
+            else processor.onEvent(new CarTracker("DEMO", (i + 1) * 10.0));
         }
+        clock.set((long)count * period);
+        processor.onEvent(new Object()); // first complete window
+        clock.addAndGet(period);
+        processor.onEvent(new Object()); // first bucket expires; no new input
+        processor.tearDown();
     }
 }
-

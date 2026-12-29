@@ -1,10 +1,8 @@
 /*
- * SPDX-File Copyright: © 2025.  Gregory Higgins <greg.higgins@v12technology.com>
+ * SPDX-File Copyright: © 2025.  Gregory Higgins
  * SPDX-License-Identifier: GPL-3.0-only
  */
 
-//DEPS com.telamin.fluxtion:fluxtion-builder:0.9.6
-//JAVA 25
 
 package com.telamin.fluxtion.example.tutorial;
 
@@ -13,16 +11,14 @@ import com.telamin.fluxtion.runtime.DataFlow;
 import com.telamin.fluxtion.runtime.flowfunction.groupby.GroupBy;
 import com.telamin.fluxtion.runtime.flowfunction.helpers.Aggregates;
 
-import java.util.concurrent.Executors;
-import java.util.concurrent.TimeUnit;
-import java.util.concurrent.atomic.AtomicInteger;
+import java.util.TreeMap;
 
 public class TutorialPart1 {
     record Trade(String symbol, int qty) {
     }
 
     public static void main(String[] args) {
-        System.out.println("Building DataFlow: per-symbol net quantity over last N events");
+        System.out.println("Building DataFlow: per-symbol running net quantity");
 
         // A simple flow: subscribe -> filter -> map -> aggregate -> sink
         DataFlow flow = DataFlowBuilder
@@ -38,22 +34,12 @@ public class TutorialPart1 {
                 .build();
 
         // Register a sink to print updates
-        flow.addSink("netPosition", System.out::println);
+        flow.addSink("netPosition", (java.util.Map<String, Integer> values) -> System.out.println(new TreeMap<>(values)));
 
-        // Drive some events periodically
-        var exec = Executors.newSingleThreadScheduledExecutor();
-        var counter = new AtomicInteger();
-        exec.scheduleAtFixedRate(() -> {
-            int i = counter.incrementAndGet();
-            String sym = switch (i % 3) {
-                case 0 -> "AAPL";
-                case 1 -> "MSFT";
-                default -> "GOOG";
-            };
-            int qty = (i % 2 == 0 ? +10 : -5); // alternate buy/sell
-            flow.onEvent(new Trade(sym, qty));
-        }, 100, 300, TimeUnit.MILLISECONDS);
-
-        System.out.println("Publishing demo trades every 300 ms... Press Ctrl+C to stop\n");
+        flow.onEvent(new Trade("DEMO_A", -5));
+        flow.onEvent(new Trade("DEMO_B", 10));
+        flow.onEvent(new Trade("DEMO_A", 0)); // no output
+        flow.onEvent(new Trade("DEMO_A", 7));
+        flow.tearDown();
     }
 }

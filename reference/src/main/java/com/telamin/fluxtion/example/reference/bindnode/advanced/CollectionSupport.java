@@ -1,11 +1,12 @@
 /*
- * SPDX-File Copyright: © 2025.  Gregory Higgins <greg.higgins@v12technology.com>
+ * SPDX-File Copyright: © 2025.  Gregory Higgins
  * SPDX-License-Identifier: GPL-3.0-only
  */
 
 package com.telamin.fluxtion.example.reference.bindnode.advanced;
 
 import com.telamin.fluxtion.builder.DataFlowBuilder;
+import com.telamin.fluxtion.runtime.annotations.builder.AssignToField;
 import com.telamin.fluxtion.runtime.annotations.FilterId;
 import com.telamin.fluxtion.runtime.annotations.OnEventHandler;
 import com.telamin.fluxtion.runtime.annotations.OnParentUpdate;
@@ -18,7 +19,7 @@ public class CollectionSupport {
         private final String filter;
         private final String name;
 
-        public MyNode(String filter, String name) {
+        public MyNode(@AssignToField("filter") String filter, @AssignToField("name") String name) {
             this.filter = filter;
             this.name = name;
         }

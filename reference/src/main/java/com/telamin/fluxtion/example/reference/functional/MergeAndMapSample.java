@@ -1,5 +1,5 @@
 /*
- * SPDX-File Copyright: © 2025.  Gregory Higgins <greg.higgins@v12technology.com>
+ * SPDX-File Copyright: © 2025.  Gregory Higgins
  * SPDX-License-Identifier: GPL-3.0-only
  */
 
@@ -20,11 +20,12 @@ public class MergeAndMapSample {
                 .required(DataFlowBuilder.subscribe(Date.class), MyData::setDate)
                 .required(DataFlowBuilder.subscribe(Integer.class), MyData::setId)
                 .dataFlow()
+                .map(data -> "customer=" + data.getCustomer() + ", epoch=" + data.getDate().getTime() + ", id=" + data.getId())
                 .console("new customer : {}")
                 .build();
 
-        processor.onEvent(new Date());
-        processor.onEvent("John Doe");
+        processor.onEvent(new Date(0));
+        processor.onEvent("DEMO");
         //only publishes when the last required flow is received
         processor.onEvent(123);
     }

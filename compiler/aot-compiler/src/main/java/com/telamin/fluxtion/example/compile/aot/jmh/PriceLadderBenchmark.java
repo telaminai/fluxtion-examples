@@ -1,5 +1,5 @@
 /*
- * SPDX-File Copyright: © 2025.  Gregory Higgins <greg.higgins@v12technology.com>
+ * SPDX-File Copyright: © 2025.  Gregory Higgins
  * SPDX-License-Identifier: GPL-3.0-only
  */
 
@@ -81,6 +81,7 @@ public class PriceLadderBenchmark {
             priceProcessor = new PriceLadderProcessor();
             priceProcessor.init();
             priceProcessor.setPriceDistributor(priceDistributor);
+            priceProcessor.setLevels(5);
         }
 
         public PriceLadder nextPriceLadder() {

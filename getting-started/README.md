@@ -1,27 +1,25 @@
-# Getting started examples
+# Getting started
 
-This module contains simple, self‑contained examples to help you learn Fluxtion’s DataFlow API quickly. Start here if
-you’re new: run a tiny hello‑world flow, then explore short snippets for windowing, triggers, and multi‑feed joins. A
-tutorial series (Part 1–5) builds concepts step by step.
+Use the [root build and sign-in instructions](../README.md). All examples retain
+interpreted DataFlow construction and can run from the IDE after graph-service sign-in.
 
-## Examples
+| Entry point | Case and expected behaviour |
+| --- | --- |
+| [HelloFluxtion](src/main/java/com/telamin/fluxtion/example/HelloFluxtion.java) | Default uppercase; `map` lowercase; `subscribe` unchanged strings |
+| [TutorialPart1](src/main/java/com/telamin/fluxtion/example/tutorial/TutorialPart1.java) | Per-symbol running quantity; zero quantities filtered |
+| [TutorialPart2](src/main/java/com/telamin/fluxtion/example/tutorial/TutorialPart2.java) | Default threshold alerts; `average` retains the grouped speed-window lesson |
+| [TutorialPart3](src/main/java/com/telamin/fluxtion/example/tutorial/TutorialPart3.java) | Lifecycle and a stateful average; a negative sample is filtered |
+| [TutorialPart4](src/main/java/com/telamin/fluxtion/example/tutorial/TutorialPart4.java) | Binds loopback on an ephemeral port, processes five samples, checks health/metrics, then closes |
+| [MultiFeedJoinExample](src/main/java/com/telamin/fluxtion/example/frontpage/multijoin/MultiFeedJoinExample.java) | Synthetic clock, one alarm raised and cleared after the hot samples expire |
 
-- Hello, Fluxtion: the minimal subscribe → map → print
-  - File: [src/main/java/com/telamin/fluxtion/example/HelloFluxtion.java](src/main/java/com/telamin/fluxtion/example/HelloFluxtion.java)
-- Quickstart: average speed by make with sliding window (groupBy + windowing)
-  - File: [src/main/java/com/telamin/fluxtion/example/quickstart/GroupByWindowExample.java](src/main/java/com/telamin/fluxtion/example/quickstart/GroupByWindowExample.java)
-- Front‑page snippets
-  - Windowing: [WindowExample.java](src/main/java/com/telamin/fluxtion/example/frontpage/windowing/WindowExample.java)
-  - Triggering: [TriggerExample.java](src/main/java/com/telamin/fluxtion/example/frontpage/triggering/TriggerExample.java)
-  - Multi‑join: [MultiFeedJoinExample.java](src/main/java/com/telamin/fluxtion/example/frontpage/multijoin/MultiFeedJoinExample.java)
-- Tutorials (progressive walkthrough)
-  - [TutorialPart1.java](src/main/java/com/telamin/fluxtion/example/tutorial/TutorialPart1.java) — Basics: build a tiny flow to compute per-symbol running net quantity.
-  - [TutorialPart2.java](src/main/java/com/telamin/fluxtion/example/tutorial/TutorialPart2.java) — Sliding windows: per-symbol rolling average with thresholded alerts.
-  - [TutorialPart3.java](src/main/java/com/telamin/fluxtion/example/tutorial/TutorialPart3.java) — Mix DSL with an imperative stateful node and lifecycle callbacks.
-  - [TutorialPart4.java](src/main/java/com/telamin/fluxtion/example/tutorial/TutorialPart4.java) — Embed a DataFlow in a HTTP microservice.
-  - [TutorialPart5.java](src/main/java/com/telamin/fluxtion/example/tutorial/TutorialPart5.java) — Wire file feeds and sinks: read from a file, transform, and write to a file.
+The former standalone window/trigger snippets are named cases of
+[SlidingWindowSample](../reference/src/main/java/com/telamin/fluxtion/example/reference/windowing/SlidingWindowSample.java)
+(`average`) and [TumblingTriggerSample](../reference/src/main/java/com/telamin/fluxtion/example/reference/windowing/TumblingTriggerSample.java)
+(`sum`). Tutorial Part 5 is the `tutorial` case of [FileFeedSinkDemo](../sample-apps/file-feed-sink-demo).
+The former subscribe snippet is the `front-page` case of
+[SubscribeToNodeSample](../reference/src/main/java/com/telamin/fluxtion/example/reference/node/SubscribeToNodeSample.java).
+Each case has its own output check.
 
-## How to run
-
-- Most classes have a public static void main; run directly from your IDE.
-- Some files include JBang headers (//DEPS, //JAVA), so you can run with: jbang <path-to-file>
+The HTTP example's optional first argument selects a port; the default `0` lets the
+OS choose an unused loopback port. It is a finite embedding demonstration, not a
+long-running server. It does not contact an external HTTP endpoint.

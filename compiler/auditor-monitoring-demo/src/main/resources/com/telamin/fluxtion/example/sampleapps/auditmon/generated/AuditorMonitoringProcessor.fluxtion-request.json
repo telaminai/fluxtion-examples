@@ -1,0 +1,8 @@
+{
+  "format": "fluxtion-request-digest/2",
+  "processor": "com.telamin.fluxtion.example.sampleapps.auditmon.generated.AuditorMonitoringProcessor",
+  "relocatableBase": null,
+  "requestDigest": "49847fe6accdce6e60bc1290a5cda961fe45902d3f377f410dc84e4ce668d4b0",
+  "signed": false,
+  "sourceDigest": "1e81acfceb952305d2c2c9e2abdd364cd8b10f35b87c5402864a20c06994c155"
+}

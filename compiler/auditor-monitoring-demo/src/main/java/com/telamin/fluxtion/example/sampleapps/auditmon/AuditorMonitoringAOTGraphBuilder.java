@@ -1,6 +1,5 @@
 package com.telamin.fluxtion.example.sampleapps.auditmon;
 
-import com.telamin.fluxtion.Fluxtion;
 import com.telamin.fluxtion.builder.compile.config.FluxtionCompilerConfig;
 import com.telamin.fluxtion.builder.compile.config.FluxtionGraphBuilder;
 import com.telamin.fluxtion.builder.generation.config.EventProcessorConfig;
@@ -11,11 +10,6 @@ import com.telamin.fluxtion.runtime.audit.EventLogControlEvent;
  * uses EventProcessorConfig to add nodes and auditors.
  */
 public class AuditorMonitoringAOTGraphBuilder implements FluxtionGraphBuilder {
-
-    public static void main(String[] args) {
-        AuditorMonitoringAOTGraphBuilder builder = new AuditorMonitoringAOTGraphBuilder();
-        Fluxtion.compile(builder::buildGraph, builder::configureGeneration);
-    }
 
     @Override
     public void buildGraph(EventProcessorConfig processorConfig) {

@@ -1,5 +1,5 @@
 /*
- * SPDX-File Copyright: © 2025.  Gregory Higgins <greg.higgins@v12technology.com>
+ * SPDX-File Copyright: © 2025.  Gregory Higgins
  * SPDX-License-Identifier: GPL-3.0-only
  */
 
@@ -10,6 +10,8 @@ import com.telamin.fluxtion.runtime.annotations.OnEventHandler;
 import com.telamin.fluxtion.runtime.time.Clock;
 
 import java.text.DateFormat;
+import java.text.SimpleDateFormat;
+import java.util.TimeZone;
 import java.util.Date;
 import java.util.concurrent.atomic.LongAdder;
 
@@ -20,8 +22,10 @@ public class ClockExample {
                 .subscribeToNode(new TimeLogger())
                 .build();
 
+        DateFormat format = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
+        format.setTimeZone(TimeZone.getTimeZone("UTC"));
         //PRINT CURRENT TIME
-        processor.onEvent(DateFormat.getDateTimeInstance());
+        processor.onEvent(format);
 
         //USE A SYNTHETIC STRATEGY TO SET TIME FOR THE PROCESSOR CLOCK
         LongAdder syntheticTime = new LongAdder();
@@ -29,11 +33,11 @@ public class ClockExample {
 
         //SET A NEW TIME - GOING BACK IN TIME!!
         syntheticTime.add(1_000_000_000);
-        processor.onEvent(DateFormat.getDateTimeInstance());
+        processor.onEvent(format);
 
         //SET A NEW TIME - BACK TO THE FUTURE
         syntheticTime.add(1_800_000_000_000L);
-        processor.onEvent(DateFormat.getDateTimeInstance());
+        processor.onEvent(format);
     }
 
 

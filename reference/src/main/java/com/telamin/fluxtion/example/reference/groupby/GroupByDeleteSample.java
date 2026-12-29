@@ -1,5 +1,5 @@
 /*
- * SPDX-File Copyright: © 2025.  Gregory Higgins <greg.higgins@v12technology.com>
+ * SPDX-File Copyright: © 2025.  Gregory Higgins
  * SPDX-License-Identifier: GPL-3.0-only
  */
 
@@ -19,7 +19,7 @@ public class GroupByDeleteSample {
     public static void main(String[] args) {
         DataFlow processor = DataFlowBuilder.groupByToList(Pupil::year)
                 .deleteByValue(new DeleteFilter()::leftSchool)
-                .map(GroupBy::toMap)
+                .map(group -> new java.util.TreeMap<>(group.toMap()))
                 .console()
                 .build();
 
@@ -29,13 +29,13 @@ public class GroupByDeleteSample {
         processor.onEvent(new Pupil(1, 2021, "A_2021"));
 
         //graduate
-        System.out.println("\ngraduate 2021");
+        System.out.println("\ngraduate before 2021");
+        processor.onEvent(2021);
+
+        System.out.println("\ngraduate before 2022");
         processor.onEvent(2022);
 
-        System.out.println("\ngraduate 2022");
-        processor.onEvent(2022);
-
-        System.out.println("\ngraduate 2023");
+        System.out.println("\ngraduate before 2023");
         processor.onEvent(2023);
     }
 

@@ -1,6 +1,5 @@
 package com.telamin.fluxtion.example.compile.replay.replay;
 
-import com.telamin.fluxtion.Fluxtion;
 import com.telamin.fluxtion.builder.compile.config.FluxtionCompilerConfig;
 import com.telamin.fluxtion.builder.compile.config.FluxtionGraphBuilder;
 import com.telamin.fluxtion.builder.generation.config.EventProcessorConfig;
@@ -10,18 +9,13 @@ import java.util.Arrays;
 
 public class GlobalPnlAOTGraphBuilder implements FluxtionGraphBuilder {
 
-    public static void main(String[] args) {
-        GlobalPnlAOTGraphBuilder builder = new GlobalPnlAOTGraphBuilder();
-        Fluxtion.compile(builder::buildGraph, builder::configureGeneration);
-    }
-
     @Override
     public void buildGraph(EventProcessorConfig processorConfig) {
         processorConfig.addNode(
                 new GlobalPnl(Arrays.asList(
-                        new BookPnl("book1"),
-                        new BookPnl("bookAAA"),
-                        new BookPnl("book_XYZ")
+                        new BookPnl("DEMO_A"),
+                        new BookPnl("DEMO_B"),
+                        new BookPnl("DEMO_C")
                 ))
         );
         //Inject an auditor will see events before any node

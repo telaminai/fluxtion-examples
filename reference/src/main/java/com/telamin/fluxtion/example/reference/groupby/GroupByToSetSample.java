@@ -1,5 +1,5 @@
 /*
- * SPDX-File Copyright: © 2025.  Gregory Higgins <greg.higgins@v12technology.com>
+ * SPDX-File Copyright: © 2025.  Gregory Higgins
  * SPDX-License-Identifier: GPL-3.0-only
  */
 
@@ -18,7 +18,8 @@ public class GroupByToSetSample {
         DataFlow processor = DataFlowBuilder.subscribe(Integer.class)
                 .groupByToSet(i -> i % 2 == 0 ? "evens" : "odds")
                 .resetTrigger(resetSignal)
-                .map(GroupBy::toMap)
+                .mapValues(java.util.TreeSet::new)
+                .map(group -> new java.util.TreeMap<>(group.toMap()))
                 .console("ODD/EVEN map:{}")
                 .build();
 

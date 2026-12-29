@@ -1,5 +1,5 @@
 /*
- * SPDX-File Copyright: © 2025.  Gregory Higgins <greg.higgins@v12technology.com>
+ * SPDX-File Copyright: © 2025.  Gregory Higgins
  * SPDX-License-Identifier: GPL-3.0-only
  */
 
@@ -10,7 +10,7 @@ import com.telamin.fluxtion.runtime.node.NamedBaseNode;
 
 /**
  * A node that simulates a failure for a specific OrderEvent id to demonstrate
- * recovery diagnostics using DataFlow#getLastAuditLogRecord().
+ * recovery diagnostics using the failed record retained by the host audit listener.
  */
 public class FailWhenIdNode extends NamedBaseNode {
 

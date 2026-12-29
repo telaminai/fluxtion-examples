@@ -21,12 +21,24 @@ public class DemoPriceCalculatorMain {
         priceProcessor.setLevels(4);
 
 
-        PriceLadder priceLadderIn = nextRandomPriceLadder();
+        PriceLadder priceLadderIn = samplePriceLadder();
         System.out.println("Input PriceLadder : " + priceLadderIn);
         priceProcessor.newPriceLadder(priceLadderIn);
 
         System.out.println("Output PriceLadder: " + priceDistributor.getPriceLadder());
+        priceProcessor.tearDown();
 
+    }
+
+    public static PriceLadder samplePriceLadder() {
+        PriceLadder ladder = new PriceLadder();
+        for (int i = 0; i < 5; i++) {
+            ladder.getBidPrices()[i] = 1000 - i * 10;
+            ladder.getAskPrices()[i] = 1100 + i * 10;
+            ladder.getBidSizes()[i] = 100 + i;
+            ladder.getAskSizes()[i] = 200 + i;
+        }
+        return ladder;
     }
 
     public static PriceLadder nextRandomPriceLadder() {

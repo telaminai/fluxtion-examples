@@ -1,5 +1,5 @@
 /*
- * SPDX-FileCopyright: © 2025.  Gregory Higgins <greg.higgins@v12technology.com>
+ * SPDX-FileCopyright: © 2025.  Gregory Higgins
  * SPDX-License-Identifier: GPL-3.0-only
  */
 package com.telamin.fluxtion.example.sampleapps.state;
@@ -12,7 +12,8 @@ import com.telamin.fluxtion.runtime.eventfeed.ReadStrategy;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.time.Duration;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.atomic.AtomicReference;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicInteger;
 
@@ -30,18 +31,17 @@ public class StateCheckpointDemo {
         String inputPath = args.length > 0 ? args[0] : "./data/input.txt";
         String checkpointPath = args.length > 1 ? args[1] : "./data/checkpoint.txt";
 
-        // Ensure data dir exists if running locally from module root
-        Path input = Path.of(inputPath);
-        Files.createDirectories(input.getParent());
-        if (!Files.exists(input)) {
-            Files.createFile(input);
-        }
+        // This illustration assumes an unchanged, append-only, newline-terminated input file.
+        Path input = Path.of(inputPath).toAbsolutePath();
+        String contents = Files.readString(input);
+        if (!contents.isEmpty() && !contents.endsWith("\n")) throw new IllegalArgumentException("Input must end with a newline");
+        CountDownLatch completed = new CountDownLatch(Math.toIntExact(contents.lines().count()));
 
         // Create a file feed that replays from the start; we filter with our checkpoint
         FileEventFeed inputFileFeed = new FileEventFeed(
                 inputPath,
                 "fileFeed",
-                ReadStrategy.EARLIEST
+                ReadStrategy.ONCE_EARLIEST
         );
 
         // Stateful services used by the dataflow
@@ -53,6 +53,7 @@ public class StateCheckpointDemo {
 
         DataFlow dataFlow = DataFlowBuilder.subscribeToFeed("fileFeed", String.class)
                 .map(s -> new LineEvent(lineCounter.incrementAndGet(), s))
+                .sink("observed")
                 // user-provided filter: only allow lines with id greater than checkpoint
                 .filter(userFilter::allow)
                 // print the event
@@ -61,33 +62,18 @@ public class StateCheckpointDemo {
                 .peek(le -> checkpoint.store(le.id()))
                 .build();
 
-        // Wire together and start the connector
-        DataFlowConnector runner = new DataFlowConnector();
+        AtomicReference<Throwable> failure = new AtomicReference<>();
+        DataFlowConnector runner = new DataFlowConnector(new org.agrona.concurrent.SleepingIdleStrategy(1), failure::set);
         runner.addDataFlow(dataFlow);
         runner.addFeed(inputFileFeed);
-
-        runner.start();
-
-        // Optional convenience: if the input file is empty, generate a line every 5 seconds
-        // to make the demo interactive without external tooling.
-        // This matches the requirement to generate a line every 5 seconds on start.
-        Thread generator = new Thread(() -> {
-            try {
-                while (true) {
-                    TimeUnit.SECONDS.sleep(3);
-                    DemoFileGenerator.appendLine(inputPath);
-                }
-            } catch (InterruptedException ignored) {
-            } catch (Exception e) {
-                e.printStackTrace();
-            }
-        }, "demo-file-generator");
-        generator.setDaemon(true);
-        generator.start();
-
-        // Keep the app alive
-        while (true) {
-            Thread.sleep(Duration.ofMinutes(5).toMillis());
+        runner.addSink("observed", ignored -> completed.countDown());
+        try {
+            runner.start();
+            if (!completed.await(5, TimeUnit.SECONDS)) throw new IllegalStateException("Input did not finish", failure.get());
+        } finally {
+            runner.stop();
+            dataFlow.tearDown();
         }
+        if (failure.get() != null) throw new IllegalStateException("Checkpoint processing failed", failure.get());
     }
 }

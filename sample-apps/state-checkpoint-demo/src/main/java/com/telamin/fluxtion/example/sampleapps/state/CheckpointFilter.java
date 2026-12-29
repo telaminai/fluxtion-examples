@@ -15,7 +15,7 @@ public class CheckpointFilter {
     private final AtomicInteger lastProcessed = new AtomicInteger(0);
 
     public CheckpointFilter(String checkpointFilePath) {
-        this.checkpointFile = Path.of(checkpointFilePath);
+        this.checkpointFile = Path.of(checkpointFilePath).toAbsolutePath();
         try {
             if (Files.exists(checkpointFile)) {
                 String s = Files.readString(checkpointFile, StandardCharsets.UTF_8).trim();
@@ -38,9 +38,9 @@ public class CheckpointFilter {
      * Persist the id as the last processed value. Overwrites the file with the integer.
      */
     public synchronized void store(int id) {
-        lastProcessed.set(id);
         try {
             Files.writeString(checkpointFile, Integer.toString(id), StandardCharsets.UTF_8);
+            lastProcessed.set(id);
         } catch (IOException e) {
             throw new RuntimeException("Failed to persist checkpoint to " + checkpointFile, e);
         }

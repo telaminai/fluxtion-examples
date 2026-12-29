@@ -24,6 +24,7 @@ public class MonitoringAuditor implements Auditor, Lifecycle {
     @FluxtionIgnore
     private final Map<String, Long> nodeCounts = new ConcurrentHashMap<>();
     private long eventStartMicros;
+    private boolean eventActive;
 
     // Default constructor required by AOT codegen
     public MonitoringAuditor() {
@@ -41,7 +42,11 @@ public class MonitoringAuditor implements Auditor, Lifecycle {
     }
 
     @Override
-    public void eventReceived(Event event) {
+    public void eventReceived(Event event) { eventReceived((Object) event); }
+
+    @Override
+    public void eventReceived(Object event) {
+        eventActive = true;
         eventStartMicros = System.nanoTime() / 1_000; // micros
         publisher.publishCounter("event.received", 1);
     }
@@ -59,6 +64,8 @@ public class MonitoringAuditor implements Auditor, Lifecycle {
 
     @Override
     public void processingComplete() {
+        if (!eventActive) return;
+        eventActive = false;
         long durMicros = (System.nanoTime() / 1_000) - eventStartMicros;
         publisher.publishTimer("event.duration.micros", durMicros);
         // publish counts snapshot

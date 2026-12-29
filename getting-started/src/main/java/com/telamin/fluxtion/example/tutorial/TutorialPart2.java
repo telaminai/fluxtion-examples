@@ -1,75 +1,60 @@
 /*
- * SPDX-File Copyright: © 2025.  Gregory Higgins <greg.higgins@v12technology.com>
+ * SPDX-File Copyright: © 2025.  Gregory Higgins
  * SPDX-License-Identifier: GPL-3.0-only
  */
 
-//DEPS com.telamin.fluxtion:fluxtion-builder:0.9.6
-//JAVA 25
 package com.telamin.fluxtion.example.tutorial;
 
 import com.telamin.fluxtion.builder.DataFlowBuilder;
 import com.telamin.fluxtion.runtime.DataFlow;
 import com.telamin.fluxtion.runtime.flowfunction.groupby.GroupBy;
 import com.telamin.fluxtion.runtime.flowfunction.helpers.Aggregates;
-
-import java.time.Instant;
 import java.util.Map;
-import java.util.Random;
-import java.util.concurrent.Executors;
-import java.util.concurrent.TimeUnit;
+import java.util.TreeMap;
+import java.util.concurrent.atomic.AtomicLong;
 
 public class TutorialPart2 {
-    record Tick(String symbol, double price, long ts) {
-    }
+    public record Tick(String symbol, double price) {}
+    public record CarTracker(String make, double speed) {}
 
     public static void main(String[] args) {
-        System.out.println("Building DataFlow: per-symbol sliding average and alerts");
-
-        // 2-second sliding window, 4 buckets of 500ms
-        var slidingTicker = DataFlowBuilder
-                .subscribe(Tick.class)
-                .groupBySliding(
-                        Tick::symbol,                  // key per symbol
-                        Tick::price,                   // numeric value
-                        Aggregates.doubleAverageFactory(),
-                        500, 4)                        // 4 buckets x 500ms = 2s window
-                .mapValues(avg -> Math.round(avg * 100.0) / 100.0);
-
-        // send to sink rolling averages
-        slidingTicker
-                .map(GroupBy::toMap)
-                .sink("avgBySymbol");
-
-        // send to sink alerts
-        DataFlow flow = slidingTicker // round to 2dp
-                .mapValues(avg -> avg > 150.0 ? "ALERT: avg>150" : null)
-                .filterValues(msg -> msg != null)
-                .map(GroupBy::toMap)
-                .sink("alerts")
-                .build();
-
-        // Print rolling averages
-        flow.addSink("avgBySymbol", (Map<String, Double> m) -> {
-            System.out.println(Instant.now() + " avg=" + m);
-        });
-        // Print alerts
-        flow.addSink("alerts", (Map<String, String> alerts) -> {
-            if (!alerts.isEmpty()) {
-                System.out.println(">>> ALERTS: " + alerts + "\n");
-            }
-        });
-
-        // Drive random ticks for 10 seconds
-        var exec = Executors.newSingleThreadScheduledExecutor();
-        var rand = new Random();
-        String[] syms = {"AAPL", "MSFT", "GOOG"};
-        exec.scheduleAtFixedRate(() -> {
-            String s = syms[rand.nextInt(syms.length)];
-            // Random walk around ~140..160 to trigger alerts sometimes
-            double price = 140 + rand.nextGaussian() * 10 + (rand.nextBoolean() ? 10 : 0);
-            flow.onEvent(new Tick(s, price, System.currentTimeMillis()));
-        }, 100, 200, TimeUnit.MILLISECONDS);
-
-        System.out.println("Publishing random ticks every 200 ms. Watch averages and occasional alerts...\n");
+        String example = args.length == 0 ? "alerts" : args[0];
+        DataFlow flow;
+        if (example.equals("average")) {
+            flow = DataFlowBuilder.subscribe(CarTracker.class)
+                    .groupBySliding(CarTracker::make, CarTracker::speed,
+                            Aggregates.doubleAverageFactory(), 500, 4)
+                    .mapValues(value -> "avgSpeed-" + value.intValue() + " km/h")
+                    .map(GroupBy::toMap).sink("average car speed").build();
+            flow.addSink("average car speed", (Map<String, String> values) ->
+                    System.out.println("speed=" + new TreeMap<>(values)));
+        } else if (example.equals("alerts")) {
+            var averages = DataFlowBuilder.subscribe(Tick.class)
+                    .groupBySliding(Tick::symbol, Tick::price, Aggregates.doubleAverageFactory(), 500, 4)
+                    .mapValues(avg -> Math.round(avg * 100.0) / 100.0);
+            averages.map(GroupBy::toMap).sink("avgBySymbol");
+            flow = averages.mapValues(avg -> avg > 150 ? "ALERT: avg>150" : null)
+                    .filterValues(message -> message != null)
+                    .map(GroupBy::toMap).sink("alerts").build();
+            flow.addSink("avgBySymbol", (Map<String, Double> values) ->
+                    System.out.println("avg=" + new TreeMap<>(values)));
+            flow.addSink("alerts", (Map<String, String> values) ->
+                    System.out.println("alerts=" + new TreeMap<>(values)));
+        } else { throw new IllegalArgumentException("Use alerts or average"); }
+        AtomicLong clock = new AtomicLong();
+        flow.setClockStrategy(clock::get);
+        String[] keys = {"DEMO_A", "DEMO_B", "DEMO_A", "DEMO_B"};
+        double[] prices = {140, 180, 160, 160}; // A=150 (no alert), B=170 (alert)
+        for (int i = 0; i < prices.length; i++) {
+            clock.set(i * 500L);
+            flow.onEvent(new Object());
+            if (example.equals("average")) flow.onEvent(new CarTracker(keys[i], prices[i]));
+            else flow.onEvent(new Tick(keys[i], prices[i]));
+        }
+        clock.set(2000);
+        flow.onEvent(new Object());
+        clock.set(2500); // A's 140 expires: its average becomes 160 and now alerts
+        flow.onEvent(new Object());
+        flow.tearDown();
     }
 }

@@ -1,5 +1,5 @@
 /*
- * SPDX-File Copyright: © 2025.  Gregory Higgins <greg.higgins@v12technology.com>
+ * SPDX-File Copyright: © 2025.  Gregory Higgins
  * SPDX-License-Identifier: GPL-3.0-only
  */
 
@@ -10,6 +10,16 @@ import com.telamin.fluxtion.runtime.DataFlow;
 
 public class MapNodeSupplierSample {
     public static void main(String[] args) {
+        String example = args.length == 0 ? "supplier" : args[0];
+        if (example.equals("push")) {
+            DataFlow processor = DataFlowBuilder.subscribe(String.class)
+                    .push(new PrintTarget()::updated).build();
+            processor.onEvent("AAA");
+            processor.onEvent("BBB");
+            processor.tearDown();
+            return;
+        }
+        if (!example.equals("supplier")) throw new IllegalArgumentException("Use supplier or push");
         MyPushTarget myPushTarget = new MyPushTarget();
         DataFlow processor = DataFlowBuilder.subscribe(String.class)
                 .push(myPushTarget::updated)
@@ -19,6 +29,11 @@ public class MapNodeSupplierSample {
 
         processor.onEvent("AAA");
         processor.onEvent("BBB");
+        processor.tearDown();
+    }
+
+    public static class PrintTarget {
+        public void updated(String input) { System.out.println("received push: " + input); }
     }
 
     public static class MyPushTarget {

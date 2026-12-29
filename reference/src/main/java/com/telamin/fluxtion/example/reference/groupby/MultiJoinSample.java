@@ -1,5 +1,5 @@
 /*
- * SPDX-File Copyright: © 2025.  Gregory Higgins <greg.higgins@v12technology.com>
+ * SPDX-File Copyright: © 2025.  Gregory Higgins
  * SPDX-License-Identifier: GPL-3.0-only
  */
 
@@ -30,23 +30,23 @@ public class MultiJoinSample {
                 .addOptionalJoin(dependentDataFlow, MergedData::setDependent)
                 .dataFlow()
                 .mapValues(MergedData::formattedString)
-                .map(GroupBy::toMap)
+                .map(group -> new java.util.TreeMap<>(group.toMap()))
                 .console("multi join result : {}")
                 .build();
 
 
-        processor.onEvent(new Age("greg", 47));
-        processor.onEvent(new Gender("greg", "male"));
-        processor.onEvent(new Nationality("greg", "UK"));
+        processor.onEvent(new Age("DEMO_A", 47));
+        processor.onEvent(new Gender("DEMO_A", "male"));
+        processor.onEvent(new Nationality("DEMO_A", "UK"));
         //update
-        processor.onEvent(new Age("greg", 55));
+        processor.onEvent(new Age("DEMO_A", 55));
         //new record
-        processor.onEvent(new Age("tim", 47));
-        processor.onEvent(new Gender("tim", "male"));
-        processor.onEvent(new Nationality("tim", "UK"));
+        processor.onEvent(new Age("DEMO_B", 47));
+        processor.onEvent(new Gender("DEMO_B", "male"));
+        processor.onEvent(new Nationality("DEMO_B", "UK"));
 
-        processor.onEvent(new Dependent("greg", "ajay"));
-        processor.onEvent(new Dependent("greg", "sammy"));
+        processor.onEvent(new Dependent("DEMO_A", "DEMO_C"));
+        processor.onEvent(new Dependent("DEMO_A", "DEMO_D"));
 
     }
 

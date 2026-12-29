@@ -1,6 +1,6 @@
 # JMH version: 1.37
 # VM version: JDK 21.0.5, OpenJDK 64-Bit Server VM, 21.0.5+11-LTS
-# VM invoker: /Users/greghiggins/.sdkman/candidates/java/21.0.5-tem/bin/java
+# VM invoker: <HOME>/.sdkman/candidates/java/21.0.5-tem/bin/java
 # VM options: -javaagent:/Applications/IntelliJ IDEA.app/Contents/lib/idea_rt.jar=51847 -Dfile.encoding=UTF-8 -Dsun.stdout.encoding=UTF-8 -Dsun.stderr.encoding=UTF-8
 # Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
 # Warmup: 2 iterations, 10 s each
@@ -41,7 +41,7 @@ Result "com.telamin.fluxtion.example.compile.aot.jmh.PriceLadderBenchmark.throug
 
 # JMH version: 1.37
 # VM version: JDK 21.0.5, OpenJDK 64-Bit Server VM, 21.0.5+11-LTS
-# VM invoker: /Users/greghiggins/.sdkman/candidates/java/21.0.5-tem/bin/java
+# VM invoker: <HOME>/.sdkman/candidates/java/21.0.5-tem/bin/java
 # VM options: -javaagent:/Applications/IntelliJ IDEA.app/Contents/lib/idea_rt.jar=51847 -Dfile.encoding=UTF-8 -Dsun.stdout.encoding=UTF-8 -Dsun.stderr.encoding=UTF-8
 # Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
 # Warmup: 2 iterations, 10 s each
@@ -82,7 +82,7 @@ Result "com.telamin.fluxtion.example.compile.aot.jmh.PriceLadderBenchmark.avgTim
 
 # JMH version: 1.37
 # VM version: JDK 21.0.5, OpenJDK 64-Bit Server VM, 21.0.5+11-LTS
-# VM invoker: /Users/greghiggins/.sdkman/candidates/java/21.0.5-tem/bin/java
+# VM invoker: <HOME>/.sdkman/candidates/java/21.0.5-tem/bin/java
 # VM options: -javaagent:/Applications/IntelliJ IDEA.app/Contents/lib/idea_rt.jar=51847 -Dfile.encoding=UTF-8 -Dsun.stdout.encoding=UTF-8 -Dsun.stderr.encoding=UTF-8
 # Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
 # Warmup: 2 iterations, 10 s each

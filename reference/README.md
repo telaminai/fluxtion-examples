@@ -9,7 +9,7 @@ find a specific pattern.
 
 ## Functional building blocks
 
-- Map: [MapSample.java](src/main/java/com/telamin/fluxtion/example/reference/functional/MapSample.java)
+- Map: [HelloFluxtion `map`](../getting-started/src/main/java/com/telamin/fluxtion/example/HelloFluxtion.java)
 - Filter: [FilterSample.java](src/main/java/com/telamin/fluxtion/example/reference/functional/FilterSample.java)
 - FlatMap: [FlatMapSample.java](src/main/java/com/telamin/fluxtion/example/reference/functional/FlatMapSample.java)
 - Merge: [MergeSample.java](src/main/java/com/telamin/fluxtion/example/reference/functional/MergeSample.java)
@@ -17,7 +17,7 @@ find a specific pattern.
 - Default value: [DefaultValueSample.java](src/main/java/com/telamin/fluxtion/example/reference/functional/DefaultValueSample.java)
 - Bi-map: [BiMapSample.java](src/main/java/com/telamin/fluxtion/example/reference/functional/BiMapSample.java)
 - Re‑entrant events: [ReEntrantEventSample.java](src/main/java/com/telamin/fluxtion/example/reference/functional/ReEntrantEventSample.java)
-- Subscribe to event: [SubscribeToEventSample.java](src/main/java/com/telamin/fluxtion/example/reference/functional/SubscribeToEventSample.java)
+- Subscribe to event: [HelloFluxtion `subscribe`](../getting-started/src/main/java/com/telamin/fluxtion/example/HelloFluxtion.java)
 - Reset function: [ResetFunctionSample.java](src/main/java/com/telamin/fluxtion/example/reference/functional/ResetFunctionSample.java)
 - Sink: [SinkExample.java](src/main/java/com/telamin/fluxtion/example/reference/functional/SinkExample.java)
 - Get node by id: [GetFlowNodeByIdExample.java](src/main/java/com/telamin/fluxtion/example/reference/functional/GetFlowNodeByIdExample.java)
@@ -37,16 +37,16 @@ find a specific pattern.
 - Full outer join: [GroupByFullOuterJoinSample.java](src/main/java/com/telamin/fluxtion/example/reference/groupby/GroupByFullOuterJoinSample.java)
 - Multi‑join: [MultiJoinSample.java](src/main/java/com/telamin/fluxtion/example/reference/groupby/MultiJoinSample.java)
 - Sliding groupBy: [SlidingGroupBySample.java](src/main/java/com/telamin/fluxtion/example/reference/groupby/SlidingGroupBySample.java)
-- Sliding groupBy (compound key): [SlidingGroupByCompoundKeySample.java](src/main/java/com/telamin/fluxtion/example/reference/groupby/SlidingGroupByCompoundKeySample.java)
+- Sliding groupBy (compound key): [SlidingGroupBySample `compound`](src/main/java/com/telamin/fluxtion/example/reference/groupby/SlidingGroupBySample.java)
 - Tumbling groupBy: [TumblingGroupBySample.java](src/main/java/com/telamin/fluxtion/example/reference/groupby/TumblingGroupBySample.java)
-- Tumbling groupBy (compound key): [TumblingGroupByCompoundKeySample.java](src/main/java/com/telamin/fluxtion/example/reference/groupby/TumblingGroupByCompoundKeySample.java)
+- Tumbling groupBy (compound key): [TumblingGroupBySample `compound`](src/main/java/com/telamin/fluxtion/example/reference/groupby/TumblingGroupBySample.java)
 - Delete group entries: [GroupByDeleteSample.java](src/main/java/com/telamin/fluxtion/example/reference/groupby/GroupByDeleteSample.java)
 
 ### Windowing and triggers
 
 - Sliding window: [SlidingWindowSample.java](src/main/java/com/telamin/fluxtion/example/reference/windowing/SlidingWindowSample.java)
 - Tumbling window: [TumblingWindowSample.java](src/main/java/com/telamin/fluxtion/example/reference/windowing/TumblingWindowSample.java)
-- Tumbling window with trigger: [TumblingTriggerSample.java](src/main/java/com/telamin/fluxtion/example/reference/windowing/TumblingTriggerSample.java)
+- Manual cart/checkout and `sum` reset cases: [TumblingTriggerSample.java](src/main/java/com/telamin/fluxtion/example/reference/windowing/TumblingTriggerSample.java)
 
 ### Triggers
 
@@ -59,7 +59,7 @@ find a specific pattern.
 
 - Wrap functions: [WrapFunctionsSample.java](src/main/java/com/telamin/fluxtion/example/reference/node/WrapFunctionsSample.java)
 - Subscribe to node: [SubscribeToNodeSample.java](src/main/java/com/telamin/fluxtion/example/reference/node/SubscribeToNodeSample.java)
-- Push pattern: [PushSample.java](src/main/java/com/telamin/fluxtion/example/reference/node/PushSample.java)
+- Push pattern: [MapNodeSupplierSample `push`](src/main/java/com/telamin/fluxtion/example/reference/node/MapNodeSupplierSample.java)
 - Map from node property: [MapFromNodePropertySample.java](src/main/java/com/telamin/fluxtion/example/reference/node/MapNodeSupplierSample.java)
 - Member variable supplier: [FlowSupplierAsMemberVariableSample.java](src/main/java/com/telamin/fluxtion/example/reference/node/FlowSupplierAsMemberVariableSample.java)
 
@@ -86,7 +86,7 @@ find a specific pattern.
 
 - Multiple event types: [MultipleEventTypes.java](src/main/java/com/telamin/fluxtion/example/reference/bindnode/subscribe/MultipleEventTypes.java)
 - Unknown event handling: [UnknownEventHandling.java](src/main/java/com/telamin/fluxtion/example/reference/bindnode/subscribe/UnknownEventHandling.java)
-- Wrap node: [WrapNode.java](src/main/java/com/telamin/fluxtion/example/reference/bindnode/subscribe/WrapNode.java)
+- Wrap node: [SubscribeToNodeSample `minimal`](src/main/java/com/telamin/fluxtion/example/reference/node/SubscribeToNodeSample.java)
 
 ### Triggering
 
@@ -94,7 +94,7 @@ find a specific pattern.
 - Identify trigger parent: [IdentifyTriggerParent.java](src/main/java/com/telamin/fluxtion/example/reference/bindnode/triggering/IdentifyTriggerParent.java)
 - Identify trigger parent by id: [IdentifyTriggerParentById.java](src/main/java/com/telamin/fluxtion/example/reference/bindnode/triggering/IdentifyTriggerParentById.java)
 - Push trigger: [PushTrigger.java](src/main/java/com/telamin/fluxtion/example/reference/bindnode/triggering/PushTrigger.java)
-- Trigger children: [TriggerChildren.java](src/main/java/com/telamin/fluxtion/example/reference/bindnode/triggering/TriggerChildren.java)
+- Trigger children: [ConditionalTriggerChildren `always`](src/main/java/com/telamin/fluxtion/example/reference/bindnode/triggering/ConditionalTriggerChildren.java)
 
 ### Trigger overrides
 
@@ -104,10 +104,14 @@ find a specific pattern.
 
 ## Event feeds and runners
 
-- Data flow runner (file feed): [DataFlowRunnerSample.java](src/main/java/com/telamin/fluxtion/example/reference/eventfeed/DataFlowRunnerSample.java)
+- Data flow runner (file feed): [FileFeedSinkDemo `read-only`](../sample-apps/file-feed-sink-demo)
 
 ---
 
 Utilities used by several examples:
 
 - MyFunctions: [MyFunctions.java](src/main/java/com/telamin/fluxtion/example/reference/MyFunctions.java)
+
+Use the [root build/sign-in instructions](../README.md). Scalar sliding windows accept `average`; grouped sliding/tumbling windows accept `compound`. Named merged cases have separate checks.
+
+`ForkJoinSupport` retains the annotation as a teaching example: runtime 1.2.0 reports FLX-1048 and executes it sequentially. It does not demonstrate parallel speed-up.

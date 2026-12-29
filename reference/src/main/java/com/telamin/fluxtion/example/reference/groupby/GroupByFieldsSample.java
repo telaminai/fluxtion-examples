@@ -1,5 +1,5 @@
 /*
- * SPDX-File Copyright: © 2025.  Gregory Higgins <greg.higgins@v12technology.com>
+ * SPDX-File Copyright: © 2025.  Gregory Higgins
  * SPDX-License-Identifier: GPL-3.0-only
  */
 
@@ -25,13 +25,13 @@ public class GroupByFieldsSample {
                 .console("Pupil count by year/sex \n----\n{}----\n")
                 .build();
 
-        processor.onEvent(new Pupil(2015, "Female", "Bob"));
-        processor.onEvent(new Pupil(2013, "Male", "Ashkay"));
-        processor.onEvent(new Pupil(2013, "Male", "Channing"));
-        processor.onEvent(new Pupil(2013, "Female", "Chelsea"));
-        processor.onEvent(new Pupil(2013, "Female", "Tamsin"));
-        processor.onEvent(new Pupil(2013, "Female", "Ayola"));
-        processor.onEvent(new Pupil(2015, "Female", "Sunita"));
+        processor.onEvent(new Pupil(2015, "Female", "DEMO_1"));
+        processor.onEvent(new Pupil(2013, "Male", "DEMO_2"));
+        processor.onEvent(new Pupil(2013, "Male", "DEMO_3"));
+        processor.onEvent(new Pupil(2013, "Female", "DEMO_4"));
+        processor.onEvent(new Pupil(2013, "Female", "DEMO_5"));
+        processor.onEvent(new Pupil(2013, "Female", "DEMO_6"));
+        processor.onEvent(new Pupil(2015, "Female", "DEMO_7"));
     }
 
     private static String formatGroupBy(GroupBy<GroupByKey<Pupil>, Integer> groupBy) {

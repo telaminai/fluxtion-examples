@@ -1,10 +1,8 @@
 /*
- * SPDX-File Copyright: © 2025.  Gregory Higgins <greg.higgins@v12technology.com>
+ * SPDX-File Copyright: © 2025.  Gregory Higgins
  * SPDX-License-Identifier: GPL-3.0-only
  */
 
-//DEPS com.telamin.fluxtion:fluxtion-builder:0.9.6
-//JAVA 25
 
 package com.telamin.fluxtion.example.tutorial;
 
@@ -13,9 +11,6 @@ import com.telamin.fluxtion.runtime.DataFlow;
 import com.telamin.fluxtion.runtime.annotations.Start;
 import com.telamin.fluxtion.runtime.annotations.Stop;
 
-import java.time.Instant;
-import java.util.concurrent.Executors;
-import java.util.concurrent.TimeUnit;
 
 public class TutorialPart3 {
     // Event
@@ -34,14 +29,14 @@ public class TutorialPart3 {
         @Start
         public void start() {
             started = true;
-            System.out.println("[DeviceState] onStart " + Instant.now());
+            System.out.println("[DeviceState] onStart");
         }
 
         // lifecycle callback annotation (called when graph stops)
         @Stop
         public void stop() {
             started = false;
-            System.out.println("[DeviceState] onStop " + Instant.now());
+            System.out.println("[DeviceState] onStop");
         }
 
         // input from DSL
@@ -81,12 +76,13 @@ public class TutorialPart3 {
 
         flow.start();
 
-        var exec = Executors.newSingleThreadScheduledExecutor();
-        exec.scheduleAtFixedRate(() -> {
-            double v = Math.random() < 0.1 ? -1.0 : (20 + Math.random() * 5); // sometimes filtered
-            flow.onEvent(new SensorReading("dev-1", v));
-        }, 50, 250, TimeUnit.MILLISECONDS);
-
-        System.out.println("Publishing sensor readings every 250 ms...\n");
+        try {
+            flow.onEvent(new SensorReading("DEMO", 20));
+            flow.onEvent(new SensorReading("DEMO", -1)); // filtered
+            flow.onEvent(new SensorReading("DEMO", 24));
+        } finally {
+            flow.stop();
+            flow.tearDown();
+        }
     }
 }

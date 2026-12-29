@@ -1,5 +1,5 @@
 /*
- * SPDX-File Copyright: © 2025.  Gregory Higgins <greg.higgins@v12technology.com>
+ * SPDX-File Copyright: © 2025.  Gregory Higgins
  * SPDX-License-Identifier: GPL-3.0-only
  */
 
@@ -8,7 +8,9 @@ package com.telamin.fluxtion.example.reference.windowing;
 import com.telamin.fluxtion.builder.DataFlowBuilder;
 import com.telamin.fluxtion.runtime.DataFlow;
 import com.telamin.fluxtion.runtime.flowfunction.helpers.Collectors;
+import com.telamin.fluxtion.runtime.flowfunction.helpers.Aggregates;
 
+/** Manual reset/publication, not a time-based tumbling window. */
 public class TumblingTriggerSample {
 
     public record ClearCart() {}
@@ -16,6 +18,9 @@ public class TumblingTriggerSample {
     public record GoToCheckout() {}
 
     public static void main(String[] args) {
+        String example = args.length == 0 ? "cart" : args[0];
+        if (example.equals("sum")) { sumCase(); return; }
+        if (!example.equals("cart")) throw new IllegalArgumentException("Use cart or sum");
         var resetSignal = DataFlowBuilder.subscribe(ClearCart.class).console("\n--- CLEAR CART ---");
         var publishSignal = DataFlowBuilder.subscribe(GoToCheckout.class).console("\n--- CHECKOUT CART ---");
 
@@ -40,5 +45,32 @@ public class TumblingTriggerSample {
         processor.onEvent("Camera");
 
         processor.onEvent(new GoToCheckout());
+        processor.tearDown();
+    }
+
+    private static void sumCase() {
+        DataFlow sumDataFlow = DataFlowBuilder.subscribe(Integer.class)
+                .aggregate(Aggregates.intSumFactory())
+                .resetTrigger(DataFlowBuilder.subscribeToSignal("resetTrigger"))
+                .filter(i -> i != 0)
+                .publishTriggerOverride(DataFlowBuilder.subscribeToSignal("publishSumTrigger"))
+                .console("Current sum:{}")
+                .build();
+
+        sumDataFlow.onEvent(10);
+        sumDataFlow.onEvent(50);
+        sumDataFlow.onEvent(32);
+        //publish
+        sumDataFlow.publishSignal("publishSumTrigger");
+
+        //reset sum
+        sumDataFlow.publishSignal("resetTrigger");
+
+        //new sum
+        sumDataFlow.onEvent(8);
+        sumDataFlow.onEvent(17);
+        //publish
+        sumDataFlow.publishSignal("publishSumTrigger");
+            sumDataFlow.tearDown();
     }
 }

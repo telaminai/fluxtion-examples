@@ -1,5 +1,5 @@
 /*
- * SPDX-File Copyright: © 2025.  Gregory Higgins <greg.higgins@v12technology.com>
+ * SPDX-File Copyright: © 2025.  Gregory Higgins
  * SPDX-License-Identifier: GPL-3.0-only
  */
 
@@ -19,16 +19,16 @@ public class GroupByMapKeySample {
         DataFlow processor = DataFlowBuilder.subscribe(Pupil.class)
                 .groupByFieldsAggregate(Aggregates.countFactory(), Pupil::year, Pupil::sex)
                 .mapKeys(GroupByKey::getKey)//MAPS KEYS
-                .map(GroupBy::toMap)
+                .map(group -> new java.util.TreeMap<>(group.toMap()))
                 .console("{}")
                 .build();
 
-        processor.onEvent(new Pupil(2015, "Female", "Bob"));
-        processor.onEvent(new Pupil(2013, "Male", "Ashkay"));
-        processor.onEvent(new Pupil(2013, "Male", "Channing"));
-        processor.onEvent(new Pupil(2013, "Female", "Chelsea"));
-        processor.onEvent(new Pupil(2013, "Female", "Tamsin"));
-        processor.onEvent(new Pupil(2013, "Female", "Ayola"));
-        processor.onEvent(new Pupil(2015, "Female", "Sunita"));
+        processor.onEvent(new Pupil(2015, "Female", "DEMO_1"));
+        processor.onEvent(new Pupil(2013, "Male", "DEMO_2"));
+        processor.onEvent(new Pupil(2013, "Male", "DEMO_3"));
+        processor.onEvent(new Pupil(2013, "Female", "DEMO_4"));
+        processor.onEvent(new Pupil(2013, "Female", "DEMO_5"));
+        processor.onEvent(new Pupil(2013, "Female", "DEMO_6"));
+        processor.onEvent(new Pupil(2015, "Female", "DEMO_7"));
     }
 }

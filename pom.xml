@@ -12,12 +12,51 @@
     <name>telamin :: fluxtion.examples</name>
 
     <properties>
+        <maven.compiler.plugin.version>3.13.0</maven.compiler.plugin.version>
+        <maven.surefire.version>3.5.2</maven.surefire.version>
+        <maven.resources.version>3.3.1</maven.resources.version>
+        <maven.clean.version>3.2.0</maven.clean.version>
+        <maven.jar.version>3.3.0</maven.jar.version>
+        <maven.shade.version>3.5.0</maven.shade.version>
+        <maven.exec.version>3.3.0</maven.exec.version>
+
         <maven.compiler.source>21</maven.compiler.source>
         <maven.compiler.target>21</maven.compiler.target>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <fluxtion.version>0.9.17</fluxtion.version>
-<!--        <fluxtion.compiler.version>1.0.31-SNAPSHOT</fluxtion.compiler.version>-->
+        <fluxtion.bom.version>1.1.0</fluxtion.bom.version>
+        <fluxtion.maven-plugin.version>1.3.5</fluxtion.maven-plugin.version>
+        <lombok.version>1.18.42</lombok.version>
+        <log4j.version>2.25.0</log4j.version>
+        <jackson.version>2.17.2</jackson.version>
+        <junit.version>5.11.4</junit.version>
+        <mockito.version>5.11.0</mockito.version>
+        <jmh.version>1.37</jmh.version>
+        <hdrhistogram.version>2.2.1</hdrhistogram.version>
     </properties>
+
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>com.telamin.fluxtion</groupId>
+                <artifactId>fluxtion-bom</artifactId>
+                <version>${fluxtion.bom.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+    <repositories>
+        <repository>
+            <id>repsy-fluxtion-public</id>
+            <url>https://repo.repsy.io/mvn/fluxtion/fluxtion-public</url>
+        </repository>
+    </repositories>
+    <pluginRepositories>
+        <pluginRepository>
+            <id>repsy-fluxtion-public</id>
+            <url>https://repo.repsy.io/mvn/fluxtion/fluxtion-public</url>
+        </pluginRepository>
+    </pluginRepositories>
 
     <modules>
         <module>getting-started</module>
@@ -35,26 +74,48 @@
     <build>
         <plugins>
             <plugin>
+                <groupId>com.telamin.fluxtion</groupId>
+                <artifactId>fluxtion-maven-plugin</artifactId>
+                <version>${fluxtion.maven-plugin.version}</version>
+            </plugin>
+            <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>exec-maven-plugin</artifactId>
+                <version>${maven.exec.version}</version>
+            </plugin>
+            <plugin>
                 <artifactId>maven-compiler-plugin</artifactId>
-                <version>3.8.1</version>
+                <version>${maven.compiler.plugin.version}</version>
                 <configuration>
                     <annotationProcessorPaths>
                         <path>
                             <groupId>org.projectlombok</groupId>
                             <artifactId>lombok</artifactId>
-                            <version>1.18.42</version>
+                            <version>${lombok.version}</version>
                         </path>
                     </annotationProcessorPaths>
                 </configuration>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <version>${maven.surefire.version}</version>
+                <configuration><argLine>--add-opens java.base/jdk.internal.misc=ALL-UNNAMED</argLine></configuration>
             </plugin>
         </plugins>
     </build>
 
     <dependencies>
         <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter</artifactId>
+            <version>${junit.version}</version>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
             <groupId>org.projectlombok</groupId>
             <artifactId>lombok</artifactId>
-            <version>1.18.42</version>
+            <version>${lombok.version}</version>
         </dependency>
     </dependencies>
 </project>

@@ -17,6 +17,7 @@ public class GlobalPnl implements NamedNode {
     private final transient DateFormat dateFormat = new SimpleDateFormat("HH:mm:ss.SSS");
 
     public GlobalPnl(List<BookPnl> bookPnlList) {
+        dateFormat.setTimeZone(java.util.TimeZone.getTimeZone("UTC"));
         this.bookPnlList = new ArrayList<>();
         this.bookPnlList.addAll(bookPnlList);
     }

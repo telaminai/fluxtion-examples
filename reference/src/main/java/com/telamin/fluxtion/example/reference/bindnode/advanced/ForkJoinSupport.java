@@ -1,5 +1,5 @@
 /*
- * SPDX-File Copyright: © 2025.  Gregory Higgins <greg.higgins@v12technology.com>
+ * SPDX-File Copyright: © 2025.  Gregory Higgins
  * SPDX-License-Identifier: GPL-3.0-only
  */
 
@@ -13,6 +13,10 @@ import java.time.Duration;
 import java.time.Instant;
 import java.util.Random;
 
+/**
+ * Historical parallel-hint example. Runtime 1.2.0 runs these tasks sequentially and
+ * reports FLX-1048; do not interpret the hint or this timing as parallel execution.
+ */
 public class ForkJoinSupport {
 
     public static class MyNode {

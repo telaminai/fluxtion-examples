@@ -1,5 +1,5 @@
 /*
- * SPDX-File Copyright: © 2025.  Gregory Higgins <greg.higgins@v12technology.com>
+ * SPDX-File Copyright: © 2025.  Gregory Higgins
  * SPDX-License-Identifier: GPL-3.0-only
  */
 
@@ -21,7 +21,7 @@ public class GroupByMapValuesSample {
                 .groupByToSet(i -> i % 2 == 0 ? "evens" : "odds")
                 .resetTrigger(resetSignal)
                 .mapValues(GroupByMapValuesSample::toRange)//MAPS VALUES
-                .map(GroupBy::toMap)
+                .map(group -> new java.util.TreeMap<>(group.toMap()))
                 .console("ODD/EVEN map:{}")
                 .build();
 

@@ -1,5 +1,5 @@
 /*
- * SPDX-File Copyright: © 2025.  Gregory Higgins <greg.higgins@v12technology.com>
+ * SPDX-File Copyright: © 2025.  Gregory Higgins
  * SPDX-License-Identifier: GPL-3.0-only
  */
 
@@ -50,7 +50,7 @@ public class InvertDirtyTrigger {
 
     public static void main(String[] args) {
         MyNode myNode = new MyNode();
-        DataFlowBuilder.subscribeToNode(new Child(myNode)).build();
+        DataFlowBuilder.subscribeToNode(new Child(myNode));
         var processor = DataFlowBuilder
                 .subscribeToNode( new NonDirtyChild(myNode))
                 .build();

@@ -28,10 +28,14 @@ public class GeneraEventLogMain {
         YamlReplayRecordWriter yamlReplayRecordWriter = globalPnlProcessor.getAuditorById(YamlReplayRecordWriter.DEFAULT_NAME);
         yamlReplayRecordWriter.setTargetWriter(writer);
 
+        java.util.concurrent.atomic.AtomicLong clock = new java.util.concurrent.atomic.AtomicLong();
+        globalPnlProcessor.setClockStrategy(clock::get);
         globalPnlProcessor.start();
-        globalPnlProcessor.onEvent(new PnlUpdate("book1", 200));
-        Thread.sleep(250);
-        globalPnlProcessor.onEvent(new PnlUpdate("bookAAA", 55));
+        globalPnlProcessor.onEvent(new PnlUpdate("DEMO_A", 200));
+        clock.set(250);
+        globalPnlProcessor.onEvent(new PnlUpdate("DEMO_B", 55));
+        globalPnlProcessor.stop();
+        globalPnlProcessor.tearDown();
     }
 
     private static void runReplay(String eventLog){

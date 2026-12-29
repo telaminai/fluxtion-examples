@@ -16,6 +16,13 @@
     <packaging>jar</packaging>
 
     <properties>
+        <fluxtion.regenerate>false</fluxtion.regenerate>
+        <fluxtion.promote.skip>false</fluxtion.promote.skip>
+        <example.generated.exclude>**/generated/**</example.generated.exclude>
+        <example.main.exclude>**/*Main.java</example.main.exclude>
+        <example.runner.exclude>**/*Runner.java</example.runner.exclude>
+        <example.jmh.exclude>**/jmh/**</example.jmh.exclude>
+
         <maven.compiler.release>21</maven.compiler.release>
     </properties>
 
@@ -23,62 +30,86 @@
         <dependency>
             <groupId>com.telamin.fluxtion</groupId>
             <artifactId>fluxtion-builder</artifactId>
-            <version>${fluxtion.version}</version>
         </dependency>
         <dependency>
             <groupId>com.telamin.fluxtion</groupId>
             <artifactId>fluxtion-runtime</artifactId>
-            <version>${fluxtion.version}</version>
         </dependency>
-<!--        <dependency>-->
-<!--            <groupId>com.telamin.fluxtion</groupId>-->
-<!--            <artifactId>fluxtion-generator-core</artifactId>-->
-<!--            <version>${fluxtion.compiler.version}</version>-->
-<!--        </dependency>-->
+
+
+
+
+
         <dependency>
             <groupId>org.apache.logging.log4j</groupId>
             <artifactId>log4j-api</artifactId>
-            <version>2.23.1</version>
+            <version>${log4j.version}</version>
         </dependency>
         <dependency>
             <groupId>org.apache.logging.log4j</groupId>
             <artifactId>log4j-core</artifactId>
-            <version>2.23.1</version>
+            <version>${log4j.version}</version>
         </dependency>
         <dependency>
             <groupId>org.apache.logging.log4j</groupId>
             <artifactId>log4j-jul</artifactId>
-            <version>2.23.1</version>
+            <version>${log4j.version}</version>
         </dependency>
         <dependency>
             <groupId>com.fasterxml.jackson.dataformat</groupId>
             <artifactId>jackson-dataformat-yaml</artifactId>
-            <version>2.17.2</version>
+            <version>${jackson.version}</version>
         </dependency>
     </dependencies>
 
-    <repositories>
-        <repository>
-            <id>repsy-fluxtion-private</id>
-            <name>My Private Maven Repository on Repsy</name>
-            <url>https://repo.repsy.io/mvn/fluxtion/fluxtion-private</url>
-        </repository>
-    </repositories>
-
     <build>
         <plugins>
+            <plugin><groupId>org.apache.maven.plugins</groupId><artifactId>maven-resources-plugin</artifactId><version>${maven.resources.version}</version></plugin>
+            <!-- Compile graph definitions first; hosts with generated-class references follow the staged processor. -->
             <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-compiler-plugin</artifactId>
-                <version>3.11.0</version>
-                <configuration>
-                    <release>${maven.compiler.release}</release>
-                </configuration>
+                <groupId>org.apache.maven.plugins</groupId><artifactId>maven-compiler-plugin</artifactId><version>${maven.compiler.plugin.version}</version>
+                <executions>
+                    <execution><id>default-compile</id><phase>process-resources</phase>
+                        <configuration><excludes>
+                            <exclude>${example.generated.exclude}</exclude><exclude>${example.main.exclude}</exclude>
+                            <exclude>${example.runner.exclude}</exclude><exclude>${example.jmh.exclude}</exclude>
+                        </excludes></configuration>
+                    </execution>
+                    <execution><id>compile-generated</id><phase>compile</phase><goals><goal>compile</goal></goals>
+                        <configuration><compileSourceRoots><compileSourceRoot>${project.build.directory}/fluxtion-staging/java</compileSourceRoot></compileSourceRoots></configuration>
+                    </execution>
+                    <execution><id>compile-hosts</id><phase>compile</phase><goals><goal>compile</goal></goals>
+                        <configuration><includes><include>**/*Main.java</include><include>**/*Runner.java</include><include>**/jmh/**</include></includes></configuration>
+                    </execution>
+                </executions>
             </plugin>
+            <plugin>
+                <groupId>com.telamin.fluxtion</groupId><artifactId>fluxtion-maven-plugin</artifactId><version>${fluxtion.maven-plugin.version}</version>
+                <executions>
+                    <execution><id>ensure-processor</id><phase>process-resources</phase><goals><goal>scan</goal></goals>
+                        <configuration>
+                            <outputDirectory>${project.build.directory}/fluxtion-staging/java</outputDirectory>
+                            <resourcesDirectory>${project.build.directory}/fluxtion-staging/resources</resourcesDirectory>
+                            <ensureProcessor>true</ensureProcessor><ensureSourceDirectory>${project.build.sourceDirectory}</ensureSourceDirectory>
+                            <ensureResourcesDirectory>${project.basedir}/src/main/resources</ensureResourcesDirectory>
+                            <regenerate>${fluxtion.regenerate}</regenerate>
+                        </configuration>
+                    </execution>
+                    <execution><id>promote-generated</id><phase>compile</phase><goals><goal>promote</goal></goals>
+                        <configuration><skip>${fluxtion.promote.skip}</skip><generatedPackage>com.telamin.fluxtion.example.sampleapps.audit.generated</generatedPackage></configuration>
+                    </execution>
+                </executions>
+            </plugin>
+            <plugin><groupId>org.apache.maven.plugins</groupId><artifactId>maven-clean-plugin</artifactId><version>${maven.clean.version}</version>
+                <executions><execution><id>clear-staging</id><phase>initialize</phase><goals><goal>clean</goal></goals>
+                    <configuration><excludeDefaultDirectories>true</excludeDefaultDirectories><filesets><fileset><directory>${project.build.directory}/fluxtion-staging</directory></fileset></filesets></configuration>
+                </execution></executions>
+            </plugin>
+
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-jar-plugin</artifactId>
-                <version>3.3.0</version>
+                <version>${maven.jar.version}</version>
                 <configuration>
                     <archive>
                         <manifest>
@@ -91,7 +122,7 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-shade-plugin</artifactId>
-                <version>3.5.0</version>
+                <version>${maven.shade.version}</version>
                 <executions>
                     <execution>
                         <phase>package</phase>
@@ -114,7 +145,7 @@
             <plugin>
                 <groupId>org.codehaus.mojo</groupId>
                 <artifactId>exec-maven-plugin</artifactId>
-                <version>3.3.0</version>
+                <version>${maven.exec.version}</version>
                 <configuration>
                     <mainClass>com.telamin.fluxtion.example.sampleapps.audit.AuditLoggingDemoRunner</mainClass>
                 </configuration>
@@ -142,4 +173,16 @@
         </plugins>
     </build>
 
+
+    <profiles>
+        <profile><id>regen</id><properties><fluxtion.regenerate>true</fluxtion.regenerate></properties></profile>
+        <profile><id>scan-skipped</id><activation><property><name>skipFluxtion</name></property></activation>
+            <properties><fluxtion.promote.skip>true</fluxtion.promote.skip>
+                <example.generated.exclude>skip/excludes-nothing</example.generated.exclude>
+                <example.main.exclude>skip/excludes-nothing</example.main.exclude>
+                <example.runner.exclude>skip/excludes-nothing</example.runner.exclude>
+                <example.jmh.exclude>skip/excludes-nothing</example.jmh.exclude>
+            </properties>
+        </profile>
+    </profiles>
 </project>

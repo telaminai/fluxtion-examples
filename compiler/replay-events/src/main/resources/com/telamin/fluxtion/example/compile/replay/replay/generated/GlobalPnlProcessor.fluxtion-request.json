@@ -1,0 +1,8 @@
+{
+  "format": "fluxtion-request-digest/2",
+  "processor": "com.telamin.fluxtion.example.compile.replay.replay.generated.GlobalPnlProcessor",
+  "relocatableBase": null,
+  "requestDigest": "bc1c5efa2b824b9e462483e13e77e190d30c36a6743d6c21f3c3543d2a808b76",
+  "signed": false,
+  "sourceDigest": "45ae289a2d3059624bfd1687d4fb96ee99024836773bc82fab17a01ce9c9be61"
+}

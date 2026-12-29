@@ -18,7 +18,6 @@
         <dependency>
             <groupId>com.telamin.fluxtion</groupId>
             <artifactId>fluxtion-builder</artifactId>
-            <version>${fluxtion.version}</version>
         </dependency>
     </dependencies>
 </project>

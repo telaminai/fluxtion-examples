@@ -1,0 +1,8 @@
+{
+  "format": "fluxtion-request-digest/2",
+  "processor": "com.telamin.fluxtion.example.compile.aot.generated.PriceLadderProcessor",
+  "relocatableBase": null,
+  "requestDigest": "f997f067fa3dab35d3732aa8e500c1c91e92666c2f376e80a03a6ab76650a26e",
+  "signed": false,
+  "sourceDigest": "91ec428aa1f6839ecb18adf6db3fdbc807fc2707f87599bb6949b61b86f0c960"
+}

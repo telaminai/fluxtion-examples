@@ -1,5 +1,5 @@
 /*
- * SPDX-File Copyright: © 2026.  Gregory Higgins <greg.higgins@v12technology.com>
+ * SPDX-File Copyright: © 2026.  Gregory Higgins
  * SPDX-License-Identifier: GPL-3.0-only
  */
 
@@ -19,7 +19,7 @@ public class FluxtionBuilder implements FluxtionGraphBuilder {
 
     @Override
     public void configureGeneration(FluxtionCompilerConfig compilerConfig) {
-        compilerConfig.setPackageName("com.telamin.fluxtion.example.compile.maven.generated");
-        compilerConfig.setClassName("PriceLadderProcessorAot");
+        compilerConfig.setPackageName("com.telamin.fluxtion.example.compile.aot.generated");
+        compilerConfig.setClassName("PriceLadderProcessor");
     }
 }

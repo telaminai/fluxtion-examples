@@ -1,5 +1,5 @@
 /*
- * SPDX-File Copyright: © 2025.  Gregory Higgins <greg.higgins@v12technology.com>
+ * SPDX-File Copyright: © 2025.  Gregory Higgins
  * SPDX-License-Identifier: GPL-3.0-only
  */
 
@@ -26,22 +26,25 @@ public class GroupByJoinSample {
 
         DataFlow processor = JoinFlowBuilder.innerJoin(schools, pupils)
                 .mapValues(Tuples.mapTuple(GroupByJoinSample::prettyPrint))
-                .map(GroupBy::toMap)
-                .console()
+                .map(group -> new java.util.TreeMap<>(group.toMap()))
+                .console("join:{}")
                 .build();
 
         //register some schools
-        processor.onEvent(new School("RGS"));
-        processor.onEvent(new School("Belles"));
+        processor.onEvent(new School("DEMO_SCHOOL_A"));
+        processor.onEvent(new School("DEMO_SCHOOL_B"));
+
+        processor.onEvent(new School("DEMO_SCHOOL_D")); // unmatched school
 
         //register some pupils
-        processor.onEvent(new Pupil(2015, "RGS", "Bob"));
-        processor.onEvent(new Pupil(2013, "RGS", "Ashkay"));
-        processor.onEvent(new Pupil(2013, "Belles", "Channing"));
-        processor.onEvent(new Pupil(2013, "RGS", "Chelsea"));
-        processor.onEvent(new Pupil(2013, "Belles", "Tamsin"));
-        processor.onEvent(new Pupil(2013, "Belles", "Ayola"));
-        processor.onEvent(new Pupil(2015, "Belles", "Sunita"));
+        processor.onEvent(new Pupil(2015, "DEMO_SCHOOL_A", "DEMO_1"));
+        processor.onEvent(new Pupil(2013, "DEMO_SCHOOL_A", "DEMO_2"));
+        processor.onEvent(new Pupil(2013, "DEMO_SCHOOL_B", "DEMO_3"));
+        processor.onEvent(new Pupil(2013, "DEMO_SCHOOL_A", "DEMO_4"));
+        processor.onEvent(new Pupil(2013, "DEMO_SCHOOL_B", "DEMO_5"));
+        processor.onEvent(new Pupil(2013, "DEMO_SCHOOL_B", "DEMO_6"));
+        processor.onEvent(new Pupil(2015, "DEMO_SCHOOL_B", "DEMO_7"));
+        processor.onEvent(new Pupil(2015, "DEMO_SCHOOL_C", "DEMO_8")); // unmatched pupil
     }
 
     private static String prettyPrint(School schoolName, List<Pupil> pupils) {

@@ -1,11 +1,12 @@
 /*
- * SPDX-File Copyright: © 2025.  Gregory Higgins <greg.higgins@v12technology.com>
+ * SPDX-File Copyright: © 2025.  Gregory Higgins
  * SPDX-License-Identifier: GPL-3.0-only
  */
 
 package com.telamin.fluxtion.example.reference.bindnode.triggering;
 
 import com.telamin.fluxtion.builder.DataFlowBuilder;
+import com.telamin.fluxtion.runtime.annotations.builder.AssignToField;
 import com.telamin.fluxtion.runtime.annotations.OnEventHandler;
 import com.telamin.fluxtion.runtime.annotations.OnParentUpdate;
 import com.telamin.fluxtion.runtime.annotations.OnTrigger;
@@ -29,7 +30,7 @@ public class IdentifyTriggerParentById {
         private final MyNode myNode_a;
         private final MyNode myNode_b;
 
-        public Child(MyNode myNode_a, MyNode myNode_b) {
+        public Child(@AssignToField("myNode_a") MyNode myNode_a, @AssignToField("myNode_b") MyNode myNode_b) {
             this.myNode_a = myNode_a;
             this.myNode_b = myNode_b;
         }

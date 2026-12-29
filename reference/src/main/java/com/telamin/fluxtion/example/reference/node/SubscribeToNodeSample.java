@@ -1,5 +1,5 @@
 /*
- * SPDX-File Copyright: © 2025.  Gregory Higgins <greg.higgins@v12technology.com>
+ * SPDX-File Copyright: © 2025.  Gregory Higgins
  * SPDX-License-Identifier: GPL-3.0-only
  */
 
@@ -15,6 +15,16 @@ import lombok.ToString;
 public class SubscribeToNodeSample {
 
     public static void main(String[] args) {
+        String example = args.length == 0 ? "rolling" : args[0];
+        if (example.equals("minimal")) {
+            DataFlow processor = DataFlowBuilder.subscribeToNode(new MinimalNode()).build();
+            processor.onEvent("TEST");
+            processor.tearDown();
+            return;
+        }
+        if (!example.equals("rolling") && !example.equals("front-page")) {
+            throw new IllegalArgumentException("Use rolling, front-page or minimal");
+        }
         DataFlow processor = DataFlowBuilder.subscribeToNode(new MyComplexNode())
                 .console("node triggered -> {}")
                 .map(MyComplexNode::getIn)
@@ -28,6 +38,15 @@ public class SubscribeToNodeSample {
         processor.onEvent("D");
         processor.onEvent("E");
         processor.onEvent("F");
+        processor.tearDown();
+    }
+
+    public static class MinimalNode {
+        @OnEventHandler
+        public boolean handleStringEvent(String input) {
+            System.out.println("received:" + input);
+            return true;
+        }
     }
 
     @Getter

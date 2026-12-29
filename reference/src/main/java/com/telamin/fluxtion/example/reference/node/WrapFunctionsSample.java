@@ -1,5 +1,5 @@
 /*
- * SPDX-File Copyright: © 2025.  Gregory Higgins <greg.higgins@v12technology.com>
+ * SPDX-File Copyright: © 2025.  Gregory Higgins
  * SPDX-License-Identifier: GPL-3.0-only
  */
 
@@ -32,8 +32,8 @@ public class WrapFunctionsSample {
         //STATELESS FUNCTION
         DataFlow processor = DataFlowBuilder
                 .mapBiFunction(MyFunctions::wordUpperCasePercentage,
-                        stringFlow.map(MyFunctions::upperCaseCharCount).console("charCourWord:{}"),
-                        stringFlow.map(MyFunctions::charCount).console("upperCharCountWord:{}"))
+                        stringFlow.map(MyFunctions::upperCaseCharCount).console("upperCharCountWord:{}"),
+                        stringFlow.map(MyFunctions::charCount).console("charCountWord:{}"))
                 .console("percentage chars upperCase this word:{}\n")
                 .build();
 

@@ -13,7 +13,6 @@ import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.concurrent.atomic.AtomicInteger;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.ArgumentMatchers.*;
@@ -41,7 +40,14 @@ class OrderProcessorTest {
     private OrderProcessor orderProcessor;
 
     // capturing outputs
-    private final AtomicInteger orderCounter = new AtomicInteger(0);
+    private final OrderCounter orderCounter = new OrderCounter();
+
+    public static class OrderCounter {
+        private int value;
+        public int increment(OrderProcessor ignored) { return ++value; }
+        public void set(int value) { this.value = value; }
+        public int get() { return value; }
+    }
     private final List<OrderSummary> summaries = new ArrayList<>();
 
     @BeforeEach
@@ -57,10 +63,10 @@ class OrderProcessorTest {
         // The orderProcessor::processOrder method will be called for each Order event
         dataFlow = DataFlowBuilder.subscribeToNode(orderProcessor)
                 .console("Received order: {}")
-                .map(o -> orderCounter.incrementAndGet())
+                .map(orderCounter::increment)
                 .build();
 
-        dataFlow.init();
+        // build() has already initialised the graph.
 
         // Register mock services with DataFlow - this is a key testing pattern
         // Services can be easily mocked and injected for testing
