@@ -1,6 +1,6 @@
 # Fluxtion examples
 
-76 runnable entry points demonstrate event handlers, DataFlow operators, windows,
+77 runnable entry points demonstrate event handlers, DataFlow operators, windows,
 joins, feeds, audit and generated processors. Start with [getting-started](getting-started),
 then use the [reference cookbook](reference). Consolidated examples retain named
 cases; see [EXAMPLES.md](EXAMPLES.md) for the complete catalogue.
@@ -35,7 +35,7 @@ committed generated Java and request stamps; unchanged inputs reuse those source
 Executing a shipped AOT processor does not require sign-in.
 
 `package` runs service-free output and documentation-marker checks as well as compiling. A second unchanged build should
-report reuse for the four AOT processors. Those modules compile graph definitions
+report reuse for the five AOT processors. Those modules compile graph definitions
 first, scan into `target/fluxtion-staging`, compile the generated code, then promote
 it into the source tree. Hosts that import generated classes compile afterwards.
 Do not hand-edit generated Java or request stamps.

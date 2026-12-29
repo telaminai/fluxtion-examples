@@ -1,6 +1,6 @@
 # Runnable examples
 
-76 entry points; use the root README for versions, sign-in and commands. The checks below assert outputs or effects. Source links are the runnable entry points, not generation-only builders.
+77 entry points; use the root README for versions, sign-in and commands. The checks below assert outputs or effects. Source links are the runnable entry points, not generation-only builders.
 
 | Entry point | Module | Output check | Docs marker |
 | --- | --- | --- | --- |
@@ -105,3 +105,9 @@
 | PushSample | `MapNodeSupplierSample push` — `ConsolidatedNodeExamplesTest` |
 
 The timer-overhead-only BaselineMachineHdr and the unrelated duplicate pricing Main in replay-events were removed. The retained JMH entry point measures actual processor work.
+
+## Additional hosted examples
+
+| Example | Source | Documentation range | Check | Cost |
+| --- | --- | --- | --- | --- |
+| Generated processor lifecycle | [EmbeddingMain](compiler/embedding-host/src/main/java/com/acme/embedding/EmbeddingMain.java) | `embedding-generated-lifecycle` | init, start, one event, stop, tearDown; output `Processed DEMO` | No service call |

@@ -70,6 +70,7 @@
         <module>compiler/replay-events</module>
         <module>compiler/audit-logging-demo</module>
         <module>compiler/auditor-monitoring-demo</module>
+        <module>compiler/embedding-host</module>
     </modules>
 
     <build>
