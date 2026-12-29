@@ -1,6 +1,6 @@
 # Runnable examples
 
-80 entry points; use the root README for versions, sign-in and commands. The checks below assert outputs or effects. Source links are the runnable entry points, not generation-only builders.
+81 entry points; use the root README for versions, sign-in and commands. The checks below assert outputs or effects. Source links are the runnable entry points, not generation-only builders.
 
 | Entry point | Module | Output check | Docs marker |
 | --- | --- | --- | --- |
@@ -114,3 +114,4 @@ The timer-overhead-only BaselineMachineHdr and the unrelated duplicate pricing M
 | Host event cycles | [HostCycleMain](compiler/host-event-cycle/src/main/java/com/acme/cycles/HostCycleMain.java) | `host-event-cycle-failure` | success, host failure, node failure and discarded queued work | No service call |
 | A first processor of your own | [Standalone folder](getting-started/first-processor), [Main](getting-started/first-processor/src/main/java/com/acme/first/Main.java) | `first-processor-tick`, `first-processor-trade`, `first-processor-price`, `first-processor-position`, `first-processor-risk`, `first-processor-alert`, `first-processor-graph`, `first-processor-main`, `first-processor-risktest`, `first-processor-pom` | Price 10; trades 5 + 10; alert 150.0; unchanged price stops | No call for shipped graph; changed graph: one generation, two package builds |
 | Spring XML selection | [SpringGraphMain](compiler/spring-xml-graph/src/main/java/com/acme/springdemo/SpringGraphMain.java), [XML](compiler/spring-xml-graph/src/main/resources/greeting.xml) | `spring-xml-generated-host`, `spring-xml-selected-graph` | named beans, selected wiring, omitted bean and `Hello DEMO` | No service call |
+| Supplier jar and application | [ComponentMain](compiler/vendor-components/application/src/main/java/com/acme/vendorapp/ComponentMain.java), [v1 node](compiler/vendor-components/supplier/src/main/java/com/acme/components/GreetingComponent.java), [v2 node](compiler/vendor-components/supplier/src/upgrade/java/com/acme/components/GreetingComponent.java) | `supplier-component-application`, `supplier-component-v1`, `supplier-component-v2` | Hello in artifact v1; Welcome in artifact v2 | No service call |

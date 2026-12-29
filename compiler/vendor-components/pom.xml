@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf-8'?>
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+  <parent>
+    <groupId>com.telamin.fluxtion</groupId>
+    <artifactId>fluxtion-examples</artifactId>
+    <version>1.0-SNAPSHOT</version>
+    <relativePath>../../pom.xml</relativePath>
+  </parent>
+  <artifactId>examples-vendor-components</artifactId>
+  <packaging>pom</packaging>
+  <modules>
+    <module>supplier</module>
+    <module>application</module>
+  </modules>
+</project>

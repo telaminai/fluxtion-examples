@@ -12,6 +12,9 @@
     <name>telamin :: fluxtion.examples</name>
 
     <properties>
+        <revision>1.0-SNAPSHOT</revision>
+        <component.sourceDirectory>src/main/java</component.sourceDirectory>
+        <assembly.version>3.6.0</assembly.version>
         <spring.version>6.2.3</spring.version>
         <excluded.test.groups>interpreted</excluded.test.groups>
         <maven.compiler.plugin.version>3.13.0</maven.compiler.plugin.version>
@@ -75,6 +78,7 @@
         <module>compiler/host-event-cycle</module>
         <module>getting-started/first-processor</module>
         <module>compiler/spring-xml-graph</module>
+        <module>compiler/vendor-components</module>
     </modules>
 
     <build>
@@ -126,6 +130,7 @@
     </dependencies>
 
     <profiles>
+        <profile><id>component-v2</id><properties><revision>2.0-SNAPSHOT</revision><component.sourceDirectory>src/upgrade/java</component.sourceDirectory></properties></profile>
         <profile>
             <id>check-interpreted</id>
             <properties><excluded.test.groups></excluded.test.groups></properties>
