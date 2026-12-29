@@ -8,6 +8,17 @@ import static org.junit.jupiter.api.Assertions.*;
 import static com.acme.refunds.Events.*;
 
 class RefundGateTest {
+    @Test void documentedCommandPrintsOnlyDecisionsAndReplayConfirmation() throws Exception {
+        var captured = new java.io.ByteArrayOutputStream();
+        var original = System.out;
+        try (var output = new java.io.PrintStream(captured, true, java.nio.charset.StandardCharsets.UTF_8)) {
+            System.setOut(output);
+            Main.main(new String[0]);
+        } finally { System.setOut(original); }
+        var expected = new java.util.ArrayList<>(Files.readAllLines(Path.of("data/expected.txt")));
+        expected.add("Replay: same decisions and requested actions (no AI or payment calls)");
+        assertEquals(expected, captured.toString(java.nio.charset.StandardCharsets.UTF_8).lines().toList());
+    }
     @Test void sixRecordedCasesMatchFixedLinesAndOnlyThreePaymentsAreRequested() throws Exception {
         try (var host = new Host()) {
             for (String line : Files.readAllLines(Path.of("data/events.txt"))) host.accept(line);

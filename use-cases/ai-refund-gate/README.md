@@ -15,7 +15,7 @@ mvn -q exec:java -Dexec.mainClass=com.acme.refunds.Main
 
 The generated processor, graph and request stamp are included. An unchanged build reuses them while signed out; an empty Maven cache still needs public dependency downloads. The example itself makes no network calls. Run from this directory so the recorded input `data/events.txt` is found.
 
-The output is checked against `data/expected.txt`:
+The first eleven output lines are checked against `data/expected.txt`; the final line confirms the replay comparison:
 
 ```text
 R1 PAYMENT_REQUESTED within_automatic_limit
@@ -29,6 +29,7 @@ R4 REFUSED above_maximum
 R5 PAYMENT_REQUESTED within_automatic_limit
 R5 NOT_PAID_NEEDS_PERSON payment_failed
 R1 DUPLICATE original=PAID
+Replay: same decisions and requested actions (no AI or payment calls)
 ```
 
 These are six scenarios: £40 accepted and paid; £400 approved by Alice and paid; £400 refused by Morgan; £4,000 refused by the limit; £40 whose payment fails; and the first proposal repeated. There are **three payment requests**, not four. A request is not a completed payment.
@@ -73,7 +74,7 @@ This is an explicit application event journal, not Fluxtion's general-purpose re
 
 ## What this does not establish
 
-The gate checks the action, not the AI's reasoning. A wrong proposal within the limits goes through. It does not check customer identity, entitlement to a refund, currency conversion or business context.
+The gate checks the action, not the AI's reasoning. A wrong proposal within the limits goes through. The assistant chooses the ids and there is no cumulative limit: many small refunds, or the same refund under a new id, each within £100, all pass and can be paid. A real gate should use ids from the host’s own case system and enforce limits per customer and per day. It does not check customer identity, entitlement to a refund, currency conversion or business context.
 
 State and previously emitted outputs are not rolled back after an exception. If a payment sink throws, the request remains marked `PAYMENT_REQUESTED`; the host must investigate the payment system rather than retry blindly. A test checks this explicitly. A reported failed payment becomes `NOT_PAID_NEEDS_PERSON`; this example does not automatically retry it.
 

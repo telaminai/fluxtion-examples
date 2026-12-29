@@ -15,8 +15,16 @@ public class Host implements AutoCloseable {
     public final List<String> recordedEvents = new ArrayList<>();
 
     public Host() {
+        // Attach the public audit sink before init: init itself is audited.
+        // setAuditLogProcessor sends a control event, so it cannot be used before init.
+        try {
+            processor.<com.telamin.fluxtion.runtime.audit.EventLogManager>getAuditorById(
+                    com.telamin.fluxtion.runtime.audit.EventLogManager.NODE_NAME)
+                    .setLogSink(record -> audit.add(record.toString()));
+        } catch (NoSuchFieldException e) {
+            throw new IllegalStateException("This example requires its configured audit logger", e);
+        }
         processor.init();
-        processor.setAuditLogProcessor(record -> audit.add(record.toString()));
         // Replace these collectors with host adapters; retain request.id as the payment idempotency key.
         processor.addSink("payments", (PaymentRequest request) -> paymentRequests.add(request));
         processor.addSink("approvals", (ApprovalRequest request) -> approvalRequests.add(request));
