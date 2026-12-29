@@ -26,6 +26,8 @@ class DocsMarkersTest {
         });
         sources.add(root.resolve("getting-started/first-processor/src/test/java/com/acme/first/RiskTest.java"));
         sources.add(root.resolve("getting-started/first-processor/pom.xml"));
+        sources.add(root.resolve("getting-started/first-processor-audited/src/test/java/com/acme/firstaudited/RiskAuditTest.java"));
+        sources.add(root.resolve("getting-started/first-processor-audited/pom.xml"));
         sources.add(root.resolve("compiler/spring-xml-graph/src/main/resources/greeting.xml"));
         sources.add(root.resolve("compiler/vendor-components/supplier/src/upgrade/java/com/acme/components/GreetingComponent.java"));
         var marker = Pattern.compile("\\s*(?://|<!--) docs:(start|end) ([a-z][a-z0-9-]*)(?: -->)?\\s*");
@@ -57,7 +59,7 @@ class DocsMarkersTest {
                 assertTrue(starts > 0, "runnable lacks docs range: " + source);
             }
         }
-        assertEquals(81, runnable, "update the catalogue when entry points change");
-        assertEquals(94, names.size(), "all expected documentation ranges remain present");
+        assertEquals(82, runnable, "update the catalogue when entry points change");
+        assertEquals(104, names.size(), "all expected documentation ranges remain present");
     }
 }

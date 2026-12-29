@@ -1,0 +1,6 @@
+/target/
+# Recreated by the plugin; the build uses src/main/java plus the request stamp.
+/src/main/resources/com/acme/firstaudited/generated/RiskProcessor.java
+/src/main/resources/com/acme/firstaudited/generated/RiskProcessor.png
+
+/logs/
