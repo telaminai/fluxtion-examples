@@ -1,6 +1,6 @@
 # Runnable examples
 
-78 entry points; use the root README for versions, sign-in and commands. The checks below assert outputs or effects. Source links are the runnable entry points, not generation-only builders.
+79 entry points; use the root README for versions, sign-in and commands. The checks below assert outputs or effects. Source links are the runnable entry points, not generation-only builders.
 
 | Entry point | Module | Output check | Docs marker |
 | --- | --- | --- | --- |
@@ -112,3 +112,4 @@ The timer-overhead-only BaselineMachineHdr and the unrelated duplicate pricing M
 | --- | --- | --- | --- | --- |
 | Generated processor lifecycle | [EmbeddingMain](compiler/embedding-host/src/main/java/com/acme/embedding/EmbeddingMain.java) | `embedding-generated-lifecycle` | init, start, one event, stop, tearDown; output `Processed DEMO` | No service call |
 | Host event cycles | [HostCycleMain](compiler/host-event-cycle/src/main/java/com/acme/cycles/HostCycleMain.java) | `host-event-cycle-failure` | success, host failure, node failure and discarded queued work | No service call |
+| A first processor of your own | [Standalone folder](getting-started/first-processor), [Main](getting-started/first-processor/src/main/java/com/acme/first/Main.java) | `first-processor-tick`, `first-processor-trade`, `first-processor-price`, `first-processor-position`, `first-processor-risk`, `first-processor-alert`, `first-processor-graph`, `first-processor-main`, `first-processor-risktest`, `first-processor-pom` | Price 10; trades 5 + 10; alert 150.0; unchanged price stops | No call for shipped graph; changed graph: one generation, two package builds |

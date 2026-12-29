@@ -72,6 +72,7 @@
         <module>compiler/auditor-monitoring-demo</module>
         <module>compiler/embedding-host</module>
         <module>compiler/host-event-cycle</module>
+        <module>getting-started/first-processor</module>
     </modules>
 
     <build>

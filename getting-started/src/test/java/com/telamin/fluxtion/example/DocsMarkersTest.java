@@ -24,7 +24,9 @@ class DocsMarkersTest {
                 return FileVisitResult.CONTINUE;
             }
         });
-        var marker = Pattern.compile("\\s*// docs:(start|end) ([a-z][a-z0-9-]*)\\s*");
+        sources.add(root.resolve("getting-started/first-processor/src/test/java/com/acme/first/RiskTest.java"));
+        sources.add(root.resolve("getting-started/first-processor/pom.xml"));
+        var marker = Pattern.compile("\\s*(?://|<!--) docs:(start|end) ([a-z][a-z0-9-]*)(?: -->)?\\s*");
         var main = Pattern.compile("public\\s+static\\s+void\\s+main\\s*\\(");
         Set<String> names = new HashSet<>();
         int runnable = 0;
@@ -33,7 +35,7 @@ class DocsMarkersTest {
             Deque<String> open = new ArrayDeque<>();
             int starts = 0;
             for (String line : text.lines().toList()) {
-                if (!line.contains("// docs:")) continue;
+                if (!line.contains("// docs:") && !line.contains("<!-- docs:")) continue;
                 var match = marker.matcher(line);
                 assertTrue(match.matches(), "malformed marker in " + source);
                 String name = match.group(2);
@@ -53,7 +55,7 @@ class DocsMarkersTest {
                 assertTrue(starts > 0, "runnable lacks docs range: " + source);
             }
         }
-        assertEquals(78, runnable, "update the catalogue when entry points change");
-        assertEquals(78, names.size(), "all expected documentation ranges remain present");
+        assertEquals(79, runnable, "update the catalogue when entry points change");
+        assertEquals(88, names.size(), "all expected documentation ranges remain present");
     }
 }
