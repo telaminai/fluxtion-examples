@@ -6,6 +6,7 @@
   <artifactId>first-processor</artifactId>
   <version>1.0-SNAPSHOT</version>
   <properties>
+    <guava.version>33.7.2-jre</guava.version>
     <maven.compiler.release>21</maven.compiler.release>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
   </properties>
@@ -21,6 +22,15 @@
       <url>https://repo.repsy.io/mvn/fluxtion/fluxtion-public</url>
     </pluginRepository>
   </pluginRepositories>
+  <dependencyManagement>
+    <dependencies>
+      <dependency>
+          <groupId>com.google.guava</groupId>
+          <artifactId>guava</artifactId>
+          <version>${guava.version}</version>
+      </dependency>
+    </dependencies>
+  </dependencyManagement>
   <dependencies>
     <dependency>
       <groupId>com.telamin.fluxtion</groupId>
