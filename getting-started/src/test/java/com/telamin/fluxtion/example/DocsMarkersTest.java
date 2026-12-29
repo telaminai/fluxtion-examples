@@ -53,7 +53,7 @@ class DocsMarkersTest {
                 assertTrue(starts > 0, "runnable lacks docs range: " + source);
             }
         }
-        assertEquals(77, runnable, "update the catalogue when entry points change");
-        assertEquals(77, names.size(), "all expected documentation ranges remain present");
+        assertEquals(78, runnable, "update the catalogue when entry points change");
+        assertEquals(78, names.size(), "all expected documentation ranges remain present");
     }
 }

@@ -71,6 +71,7 @@
         <module>compiler/audit-logging-demo</module>
         <module>compiler/auditor-monitoring-demo</module>
         <module>compiler/embedding-host</module>
+        <module>compiler/host-event-cycle</module>
     </modules>
 
     <build>

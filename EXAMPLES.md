@@ -1,6 +1,6 @@
 # Runnable examples
 
-77 entry points; use the root README for versions, sign-in and commands. The checks below assert outputs or effects. Source links are the runnable entry points, not generation-only builders.
+78 entry points; use the root README for versions, sign-in and commands. The checks below assert outputs or effects. Source links are the runnable entry points, not generation-only builders.
 
 | Entry point | Module | Output check | Docs marker |
 | --- | --- | --- | --- |
@@ -111,3 +111,4 @@ The timer-overhead-only BaselineMachineHdr and the unrelated duplicate pricing M
 | Example | Source | Documentation range | Check | Cost |
 | --- | --- | --- | --- | --- |
 | Generated processor lifecycle | [EmbeddingMain](compiler/embedding-host/src/main/java/com/acme/embedding/EmbeddingMain.java) | `embedding-generated-lifecycle` | init, start, one event, stop, tearDown; output `Processed DEMO` | No service call |
+| Host event cycles | [HostCycleMain](compiler/host-event-cycle/src/main/java/com/acme/cycles/HostCycleMain.java) | `host-event-cycle-failure` | success, host failure, node failure and discarded queued work | No service call |
