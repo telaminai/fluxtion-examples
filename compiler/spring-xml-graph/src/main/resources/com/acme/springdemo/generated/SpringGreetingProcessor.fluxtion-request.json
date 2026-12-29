@@ -1,0 +1,8 @@
+{
+  "format": "fluxtion-request-digest/2",
+  "processor": "com.acme.springdemo.generated.SpringGreetingProcessor",
+  "relocatableBase": null,
+  "requestDigest": "a81bca7c3a8f02be98964a0f907df4d2df136130d08c84391bdbb4ec2712ae91",
+  "signed": false,
+  "sourceDigest": "804184182534b840b41d2f7af4409488f9d10baa418e4d631df35daff4c40bb9"
+}

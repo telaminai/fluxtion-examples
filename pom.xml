@@ -12,6 +12,7 @@
     <name>telamin :: fluxtion.examples</name>
 
     <properties>
+        <spring.version>6.2.3</spring.version>
         <excluded.test.groups>interpreted</excluded.test.groups>
         <maven.compiler.plugin.version>3.13.0</maven.compiler.plugin.version>
         <maven.surefire.version>3.5.2</maven.surefire.version>
@@ -73,6 +74,7 @@
         <module>compiler/embedding-host</module>
         <module>compiler/host-event-cycle</module>
         <module>getting-started/first-processor</module>
+        <module>compiler/spring-xml-graph</module>
     </modules>
 
     <build>

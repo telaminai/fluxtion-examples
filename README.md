@@ -1,6 +1,6 @@
 # Fluxtion examples
 
-79 runnable entry points demonstrate event handlers, DataFlow operators, windows,
+80 runnable entry points demonstrate event handlers, DataFlow operators, windows,
 joins, feeds, audit and generated processors. Start with [getting-started](getting-started),
 then use the [reference cookbook](reference). Consolidated examples retain named
 cases; see [EXAMPLES.md](EXAMPLES.md) for the complete catalogue.
@@ -8,7 +8,7 @@ cases; see [EXAMPLES.md](EXAMPLES.md) for the complete catalogue.
 ## Versions and prerequisites
 
 Use JDK 21 and Maven 3.9+. The root POM pins BOM 1.1.0 (runtime/API 1.2.0,
-compiler/builder 1.1.0) and Maven plugin 1.3.5. Child modules inherit these versions.
+compiler/builder 1.1.0) and Maven plugin 1.3.5. Child modules inherit these versions, except the copyable [first processor](getting-started/first-processor), whose standalone POM pins the same releases.
 Dependencies resolve from Maven Central and Fluxtion's public Repsy repository.
 
 **The default build makes no compiler/model-service calls and needs no sign-in.**
@@ -35,7 +35,7 @@ committed generated Java and request stamps; unchanged inputs reuse those source
 Executing a shipped AOT processor does not require sign-in.
 
 `package` runs service-free output and documentation-marker checks as well as compiling. A second unchanged build should
-report reuse for the seven AOT processors. Those modules compile graph definitions
+report reuse for the eight AOT processors. The standalone first processor uses a deliberately simple two-build regeneration sequence, explained in its README. The other AOT modules compile graph definitions
 first, scan into `target/fluxtion-staging`, compile the generated code, then promote
 it into the source tree. Hosts that import generated classes compile afterwards.
 Do not hand-edit generated Java or request stamps.
