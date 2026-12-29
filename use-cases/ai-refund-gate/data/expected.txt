@@ -1,0 +1,11 @@
+R1 PAYMENT_REQUESTED within_automatic_limit
+R1 PAID payment_confirmed
+R2 APPROVAL_REQUIRED above_automatic_limit
+R2 PAYMENT_REQUESTED approved_by=Alice
+R2 PAID payment_confirmed
+R3 APPROVAL_REQUIRED above_automatic_limit
+R3 REFUSED refused_by=Morgan
+R4 REFUSED above_maximum
+R5 PAYMENT_REQUESTED within_automatic_limit
+R5 NOT_PAID_NEEDS_PERSON payment_failed
+R1 DUPLICATE original=PAID

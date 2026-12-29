@@ -1,9 +1,10 @@
 # Runnable examples
 
-82 entry points; use the root README for versions, sign-in and commands. The checks below assert outputs or effects. Source links are the runnable entry points, not generation-only builders.
+83 entry points; use the root README for versions, sign-in and commands. The checks below assert outputs or effects. Source links are the runnable entry points, not generation-only builders.
 
 | Entry point | Module | Output check | Docs marker |
 | --- | --- | --- | --- |
+| [AI refund gate](use-cases/ai-refund-gate/src/main/java/com/acme/refunds/Main.java) | use-cases/ai-refund-gate | [RefundGateTest](use-cases/ai-refund-gate/src/test/java/com/acme/refunds/RefundGateTest.java) | `example-ai-refund-gate` |
 | [DemoPriceCalculatorMain](compiler/aot-compiler/src/main/java/com/telamin/fluxtion/example/compile/aot/DemoPriceCalculatorMain.java) | compiler/aot-compiler | [PriceExampleTest](compiler/aot-compiler/src/test/java/com/telamin/fluxtion/example/compile/aot/PriceExampleTest.java) | `example-demo-price-calculator-main` |
 | [BenchmarkRunner](compiler/aot-compiler/src/main/java/com/telamin/fluxtion/example/compile/aot/jmh/BenchmarkRunner.java) | compiler/aot-compiler | [PriceExampleTest](compiler/aot-compiler/src/test/java/com/telamin/fluxtion/example/compile/aot/PriceExampleTest.java) | `example-benchmark-runner` |
 | [AuditLoggingDemoRunner](compiler/audit-logging-demo/src/main/java/com/telamin/fluxtion/example/sampleapps/audit/AuditLoggingDemoRunner.java) | compiler/audit-logging-demo | [AuditLoggingDemoTest](compiler/audit-logging-demo/src/test/java/com/telamin/fluxtion/example/sampleapps/audit/AuditLoggingDemoTest.java) | `example-audit-logging-demo-runner` |

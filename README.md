@@ -1,6 +1,6 @@
 # Fluxtion examples
 
-82 runnable entry points demonstrate event handlers, DataFlow operators, windows,
+83 runnable entry points demonstrate event handlers, DataFlow operators, windows,
 joins, feeds, audit and generated processors. Start with [getting-started](getting-started),
 then use the [reference cookbook](reference). Consolidated examples retain named
 cases; see [EXAMPLES.md](EXAMPLES.md) for the complete catalogue.
@@ -9,6 +9,7 @@ cases; see [EXAMPLES.md](EXAMPLES.md) for the complete catalogue.
 
 Use JDK 21 and Maven 3.9+. The root POM pins BOM 1.1.0 (runtime/API 1.2.0,
 compiler/builder 1.1.0) and Maven plugin 1.3.5. Child modules inherit these versions, except the copyable [first processor](getting-started/first-processor) and [audited first processor](getting-started/first-processor-audited), whose standalone POMs pin the same releases.
+The standalone [AI refund gate](use-cases/ai-refund-gate) adds a recorded assistant proposal, named approval and payment result, with audit reasons and replay. It uses BOM 1.1.1 with the same runtime/compiler releases.
 Dependencies resolve from Maven Central and Fluxtion's public Repsy repository.
 
 **The default build makes no compiler/model-service calls and needs no sign-in.**

@@ -78,6 +78,7 @@
         <module>compiler/host-event-cycle</module>
         <module>getting-started/first-processor</module>
         <module>getting-started/first-processor-audited</module>
+        <module>use-cases/ai-refund-gate</module>
         <module>compiler/spring-xml-graph</module>
         <module>compiler/vendor-components</module>
     </modules>

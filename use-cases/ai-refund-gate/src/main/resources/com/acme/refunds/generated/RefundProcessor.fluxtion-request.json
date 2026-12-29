@@ -1,0 +1,8 @@
+{
+  "format": "fluxtion-request-digest/2",
+  "processor": "com.acme.refunds.generated.RefundProcessor",
+  "relocatableBase": null,
+  "requestDigest": "a2d9b3f63c43eb96831a02b75b10de303dc0457e82ffe92c8151ea96078635ed",
+  "signed": false,
+  "sourceDigest": "677e9bc7442536ba818afcbfcf161fca92a53fe47e152c742b938a2e29aae528"
+}
