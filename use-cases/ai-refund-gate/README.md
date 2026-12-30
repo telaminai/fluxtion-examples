@@ -2,7 +2,7 @@
 
 A customer-service assistant proposes a refund. It never pays one. Three Java nodes check the proposal, wait for a person when needed, and request payment through a named sink. Only a later payment-system result can produce `PAID`.
 
-This is a recorded demonstration: no AI service, payment service or key is needed. Amounts are whole GBP pence. Runtime **1.2.0**, compiler **1.1.0**, BOM **1.1.1**, Java **21**.
+This is a recorded demonstration: no AI service, payment service or key is needed. Amounts are whole GBP pence. Requires Java **21**; this project’s POM sets its dependency versions.
 
 ## Run it
 
